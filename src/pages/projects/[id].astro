@@ -1,0 +1,43 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import { creativeWorkJsonLd } from '@/lib/jsonld';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', ({ data }) => data.hasCaseStudy);
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+}
+const { entry } = Astro.props;
+const { title, summary, categories, status, stack, proves, placeholder, repo, url, updated } = entry.data;
+const { Content } = await render(entry);
+const jsonLd = [creativeWorkJsonLd({ name: title, description: summary, url: new URL(Astro.url.pathname, Astro.site), dateModified: updated })];
+---
+
+<BaseLayout title={title} description={summary} jsonLd={jsonLd}>
+  <article class="max-w-3xl">
+    <a href="/projects" class="text-sm">← All projects</a>
+    <p class="lbl mt-6">{categories.join(' · ')}</p>
+    <h1 class="mt-2 text-4xl font-bold sm:text-5xl">
+      {title}
+      {placeholder && <Placeholder label="Sample project" class="ml-2" />}
+    </h1>
+    <p class="text-ink-soft mt-3 text-lg">{summary}</p>
+    <dl class="border-line text-ink-soft mt-6 flex flex-wrap gap-x-8 gap-y-2 border-y py-4 text-sm">
+      <div><dt class="inline font-medium">Status:</dt> <dd class="inline">{status}</dd></div>
+      <div><dt class="inline font-medium">Stack:</dt> <dd class="inline">{stack.join(', ')}</dd></div>
+      <div><dt class="inline font-medium">Proves:</dt> <dd class="inline">{proves}</dd></div>
+    </dl>
+    <div class="prose sm:prose-lg mt-8 max-w-none">
+      <Content />
+    </div>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {url && <a class="btn btn-primary" href={url}>Visit live</a>}
+      {repo && <a class="btn" href={repo}>View source</a>}
+    </div>
+  </article>
+</BaseLayout>

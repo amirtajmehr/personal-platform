@@ -1,78 +1,145 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Button from '@/components/Button.astro';
-import WorkRow from '@/components/WorkRow.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import CapabilityCard from '@/components/CapabilityCard.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
 import { SITE } from '@/site.config';
+import { getCapabilities, getProjects, getKnowledge } from '@/lib/content';
 
-const allWork = await getCollection('work', ({ data }) => !data.draft);
-const sorted = [...allWork].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const featured = sorted.filter((entry) => entry.data.featured);
-const rest = sorted.filter((entry) => !entry.data.featured);
-const selected = [...featured, ...rest].slice(0, 5);
+const caps = await getCapabilities();
+const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 4);
+const latest = (await getKnowledge())[0];
 ---
 
-<BaseLayout title={SITE.name}>
-  <section class="mx-auto max-w-3xl px-6 pt-16 pb-20 sm:pt-24">
-    <p class="text-ink-soft mb-6 inline-flex items-center gap-2 font-mono text-xs">
-      <span class="bg-signal h-1.5 w-1.5 rounded-full" aria-hidden="true"></span>
-      {SITE.status}
-    </p>
-
-    <h1 class="font-display text-ink max-w-2xl text-4xl leading-[1.1] font-medium sm:text-5xl">
-      {SITE.tagline}
-    </h1>
-
-    <p class="text-ink-soft mt-6 max-w-md">
-      {SITE.role} — based on the work below, not a list of buzzwords.
-    </p>
-
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <Button href="/work" variant="solid">View the work →</Button>
-      <Button href="#contact" variant="ghost">Say hello</Button>
-    </div>
-  </section>
-
-  <section id="work" class="mx-auto max-w-3xl px-6 pb-20">
-    <SectionHeading eyebrow="Selected work" count={allWork.length} />
-    <div>
-      {selected.map((entry) => <WorkRow entry={entry} />)}
-    </div>
-    {
-      allWork.length > selected.length && (
-        <div class="mt-6">
-          <a
-            href="/work"
-            class="text-ink-soft hover:text-signal font-mono text-xs transition-colors"
-          >
-            View all {allWork.length} projects →
-          </a>
-        </div>
-      )
-    }
-  </section>
-
-  <section id="about" class="mx-auto max-w-3xl px-6 pb-20">
-    <SectionHeading eyebrow="About" />
-    <p class="text-ink-soft max-w-xl">
-      {SITE.description}
-    </p>
-    <a href="/about" class="text-signal mt-4 inline-block font-mono text-xs hover:underline">
-      More about how I work →
-    </a>
-  </section>
-
-  <section id="contact" class="mx-auto max-w-3xl px-6 pb-24">
-    <SectionHeading eyebrow="Let's talk" />
-    <p class="font-display text-ink max-w-lg text-2xl sm:text-3xl">
-      Have something worth building?
-    </p>
-    <a
-      href={`mailto:${SITE.email}`}
-      class="text-signal mt-4 inline-flex items-center gap-2 font-mono hover:underline"
+<BaseLayout title={`${SITE.name} · ${SITE.degree}`}>
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+    <!-- Hero -->
+    <section
+      class="card hero-glow justify-between gap-6 p-7 sm:p-10 lg:col-span-8"
+      aria-labelledby="hero-name"
     >
-      {SITE.email}
+      <p class="lbl flex items-center gap-2">
+        <span class="bg-signal inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
+        {SITE.degree} · {SITE.university}
+      </p>
+      <div>
+        <h1 id="hero-name" class="text-5xl leading-none font-bold sm:text-6xl">{SITE.name}</h1>
+        <p class="text-signal mt-4 font-mono text-sm font-medium" data-headline>
+          {SITE.headline.text}
+          {!SITE.headline.confirmed && <Placeholder label="Draft headline" class="ml-1" />}
+        </p>
+        <p class="text-ink-soft mt-4 max-w-2xl text-lg">{SITE.summary}</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a class="btn btn-primary" href="/resume">View résumé</a>
+        <a class="btn" href="/resume.pdf" download>Download PDF</a>
+        <a class="btn" href="#capabilities">See capabilities</a>
+      </div>
+      <SocialLinks class="text-sm" />
+    </section>
+
+    <!-- Portrait -->
+    <div class="card overflow-hidden p-0 lg:col-span-4">
+      <div
+        class="hatch text-ink-soft flex min-h-56 flex-1 flex-col items-center justify-center gap-2 text-sm"
+        role="img"
+        aria-label="Portrait photo placeholder"
+      >
+        <span>Portrait photo</span>
+        <Placeholder label="Photo to add" />
+      </div>
+      <div class="border-line flex justify-between border-t px-5 py-3.5 text-sm">
+        <span>{SITE.location.text}{!SITE.location.confirmed && <Placeholder label="Confirm" class="ml-1.5" />}</span>
+        <span class="text-ink-soft">MSc CS · {SITE.universityShort}</span>
+      </div>
+    </div>
+
+    <!-- Capabilities -->
+    <section id="capabilities" class="card lg:col-span-12" aria-labelledby="cap-h">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="cap-h" class="text-2xl font-semibold sm:text-3xl">Capabilities</h2>
+        <p class="text-ink-soft m-0 text-sm">Each area separates professional experience, projects you can inspect, and current learning.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {caps.map((cap) => <CapabilityCard cap={cap} />)}
+      </div>
+    </section>
+
+    <!-- Featured projects -->
+    <section class="card lg:col-span-7" aria-labelledby="proj-h">
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 id="proj-h" class="lbl">Featured projects</h2>
+        <a href="/projects" class="text-sm">All projects →</a>
+      </div>
+      <ul class="flex flex-col gap-2">
+        {
+          featured.map((p) => (
+            <li>
+              <a class="row no-underline hover:underline" href={p.data.hasCaseStudy ? `/projects/${p.id}` : '/projects'}>
+                <span>
+                  <b>{p.data.title}</b> <span class="text-ink-soft">· {p.data.categories[0]}</span>
+                  {p.data.placeholder && <Placeholder label="Sample" class="ml-1" />}
+                </span>
+                <span class="text-ink-soft shrink-0">{p.data.status}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Target roles + Now -->
+    <section class="card lg:col-span-5" aria-labelledby="roles-h">
+      <h2 id="roles-h" class="lbl">
+        Target roles {!SITE.targetRoles.confirmed && <Placeholder class="ml-1" />}
+      </h2>
+      <ul class="flex flex-wrap gap-1.5">{SITE.targetRoles.items.map((r) => <li class="chip">{r}</li>)}</ul>
+      {SITE.preferences.items.map((p) => <div class="row"><span>{p.label}</span><span class="text-ink-soft text-right">{p.value}</span></div>)}
+      <h2 class="lbl mt-2">Now {!SITE.now.confirmed && <Placeholder class="ml-1" />}</h2>
+      <p class="m-0 text-sm">{SITE.now.text}</p>
+    </section>
+
+    <!-- Section cards -->
+    <a class="card lg:col-span-4" href="/professional">
+      <span class="lbl">Professional</span>
+      <h2 class="text-xl font-semibold">Experience &amp; education</h2>
+      <span class="text-ink-soft text-sm">MSc CS (UNB). Software, databases, IT support and networking.</span>
+      <span class="text-signal mt-auto text-sm">Professional profile →</span>
     </a>
-  </section>
+    <a class="card lg:col-span-4" href="/knowledge">
+      <span class="lbl">Knowledge</span>
+      <h2 class="text-xl font-semibold">Engineering Academy</h2>
+      <span class="text-ink-soft text-sm">Latest: {latest?.data.title}</span>
+      <span class="text-signal mt-auto text-sm">Read →</span>
+    </a>
+    <section class="card lg:col-span-4" aria-labelledby="machine-h">
+      <h2 id="machine-h" class="lbl">For recruiters &amp; AI assistants</h2>
+      <p class="text-ink-soft m-0 text-sm">The same facts in formats people, ATS tools and AI agents can read.</p>
+      <a class="row" href="/resume">Résumé · <span class="text-ink-soft">HTML, PDF, DOCX, TXT</span></a>
+      <a class="row" href="/skills.json">skills.json · projects.json</a>
+      <a class="row" href="/llms.txt">llms.txt</a>
+    </section>
+
+    <!-- How it's built -->
+    <a class="card lg:col-span-7" href="/about">
+      <span class="lbl">How this site is built</span>
+      <h2 class="text-xl font-semibold">AI-assisted, human-approved</h2>
+      <div class="row"><b>Builder</b><span class="text-ink-soft">Claude Code</span></div>
+      <div class="row"><b>Independent reviewer</b><span class="text-ink-soft">Codex</span></div>
+      <div class="row"><b>Gates</b><span class="text-ink-soft text-right">types, tests, Playwright, axe, links</span></div>
+    </a>
+
+    <!-- Contact -->
+    <section id="contact" class="card tint lg:col-span-5" aria-labelledby="contact-h">
+      <span class="lbl">Contact</span>
+      <h2 id="contact-h" class="text-xl font-semibold">Hiring or collaborating?</h2>
+      <SocialLinks class="text-sm" />
+    </section>
+  </div>
+
+  <!-- Music is a separate area: one quiet link, outside the professional grid -->
+  <aside class="border-line text-ink-soft mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-6 text-sm" aria-label="Music area">
+    <span>Off the clock: guitar, Persian and Turkish songs with chords.</span>
+    <a href="/music" class="text-warm font-medium">Visit the Music area ♪ →</a>
+  </aside>
 </BaseLayout>

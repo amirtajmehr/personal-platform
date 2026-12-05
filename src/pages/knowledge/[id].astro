@@ -1,0 +1,35 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import { creativeWorkJsonLd } from '@/lib/jsonld';
+import { readingMinutes } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('knowledge');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+interface Props {
+  entry: CollectionEntry<'knowledge'>;
+}
+const { entry } = Astro.props;
+const { title, summary, kind, tags, published, reviewed } = entry.data;
+const { Content } = await render(entry);
+const jsonLd = [creativeWorkJsonLd({ type: 'Article', name: title, description: summary, url: new URL(Astro.url.pathname, Astro.site), dateModified: published })];
+---
+
+<BaseLayout title={title} description={summary} jsonLd={jsonLd}>
+  <article class="max-w-3xl">
+    <a href="/knowledge" class="text-sm">← Knowledge</a>
+    <p class="lbl mt-6">{kind} · {tags.join(', ')}</p>
+    <h1 class="mt-2 text-4xl font-bold sm:text-5xl">{title}</h1>
+    <p class="text-ink-soft mt-3 text-sm">
+      <time datetime={published.toISOString().slice(0, 10)}>{published.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>
+      · {readingMinutes(entry.body)} min read
+      {!reviewed && <Placeholder label="Draft for Amir's review" class="ml-1" />}
+    </p>
+    <div class="prose sm:prose-lg mt-8 max-w-none">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
