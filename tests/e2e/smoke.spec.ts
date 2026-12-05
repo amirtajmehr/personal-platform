@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { PAGES } from './pages';
+import { FEATURES } from '../../src/site.config';
 
 for (const path of PAGES) {
   test(`smoke ${path}`, async ({ page }) => {
@@ -10,9 +11,17 @@ for (const path of PAGES) {
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    // Contact links visible on every page (footer).
-    await expect(page.locator('footer [data-contact-links]')).toContainText('GitHub');
+    // Contact links visible on every page (footer). Links without a confirmed URL
+    // (GitHub, email) show as "(to add)" only while FEATURES.placeholders is on.
     await expect(page.locator('footer [data-contact-links]')).toContainText('LinkedIn');
+    if (FEATURES.placeholders) {
+      await expect(page.locator('footer [data-contact-links]')).toContainText('GitHub');
+    } else {
+      // Launch mode: no unconfirmed content anywhere on the page.
+      await expect(page.locator('footer [data-contact-links]')).not.toContainText('(to add)');
+      await expect(page.locator('[data-placeholder]')).toHaveCount(0);
+      await expect(page.locator('body')).not.toContainText('Status to confirm');
+    }
     // JSON-LD Person on every page.
     const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
     expect(JSON.parse(ld ?? '{}')['@type']).toBe('Person');
