@@ -1,50 +1,28 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Replace with your production URL after deploying to Vercel / Netlify.
-// It powers the sitemap and the canonical / Open Graph URLs in BaseLayout.
-const SITE_URL = 'https://astro-starter-portfolio.vercel.app';
+// TODO(Amir): replace with the real domain once it is bought (see docs/PROJECT.md).
+// It powers the sitemap, canonical URLs, RSS and JSON-LD.
+const SITE_URL = process.env.SITE_URL ?? 'https://amirtajmehr.pages.dev';
 
 export default defineConfig({
   site: SITE_URL,
-
+  trailingSlash: 'ignore',
   integrations: [sitemap()],
-
-  // Prefetches internal links on hover/viewport entry for near-instant navigation.
   prefetch: true,
+
+  // Astro hashes every inline script and style it emits and writes a CSP <meta>.
+  // Extra headers (HSTS, frame-ancestors, ...) live in public/_headers.
+  security: { csp: true },
+
+  // Shiki writes inline styles that a hashed CSP blocks; Prism uses classes instead.
+  markdown: { syntaxHighlight: 'prism' },
 
   vite: {
     plugins: [tailwindcss()],
+    // Build-time only libraries (résumé PDF/DOCX, ChordPro parsing). Never shipped to the browser.
+    ssr: { external: ['pdfkit', 'docx', 'chordsheetjs'] },
   },
-
-  // Astro's built-in Fonts API: self-hosts and optimizes these at build time
-  // (no Google-hosted requests, no extra npm packages, automatic preloading).
-  // Each cssVariable below is consumed in src/styles/global.css inside the
-  // Tailwind @theme block (--font-display, --font-body, --font-mono).
-  fonts: [
-    {
-      provider: fontProviders.google(),
-      name: 'Fraunces',
-      cssVariable: '--ff-display',
-      weights: ['400', '500', '600'],
-      styles: ['normal', 'italic'],
-      subsets: ['latin'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Inter',
-      cssVariable: '--ff-body',
-      weights: ['400', '500', '600'],
-      subsets: ['latin'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Space Mono',
-      cssVariable: '--ff-mono',
-      weights: ['400', '700'],
-      subsets: ['latin'],
-    },
-  ],
 });

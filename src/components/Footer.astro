@@ -1,24 +1,25 @@
 ---
 import { SITE } from '@/site.config';
-
+import SocialLinks from '@/components/SocialLinks.astro';
+interface Props {
+  area: 'pro' | 'music';
+}
+const { area } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-line border-t">
-  <div
-    class="text-ink-soft mx-auto flex max-w-3xl flex-col gap-4 px-6 py-8 font-mono text-xs sm:flex-row sm:items-center sm:justify-between"
-  >
-    <p>© {year} {SITE.name}. Built with Astro. By BracoZS</p>
-
-    <nav class="flex items-center gap-4" aria-label="Social">
-      {
-        SITE.social.map((link) => (
-          <a href={link.href} class="hover:text-signal transition-colors" rel="me">
-            {link.label}
-          </a>
-        ))
-      }
-      <a href="#top" class="hover:text-signal transition-colors"> Top ↑ </a>
+<footer class="border-line text-ink-soft border-t text-sm">
+  <div class="wrap flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-2">
+      <p>© {year} {SITE.name}</p>
+      <SocialLinks />
+    </div>
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-4 gap-y-2">
+      {area === 'music' ? <a href="/">Professional site</a> : <a href="/music">Music</a>}
+      <a href="/about">How this site is built</a>
+      <a href="/resume">Résumé</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/rss.xml">RSS</a>
     </nav>
   </div>
 </footer>

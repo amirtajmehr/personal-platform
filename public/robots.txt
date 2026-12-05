@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/sitemap-index.xml
+# TODO(Amir): update when the real domain is connected.
+Sitemap: https://amirtajmehr.pages.dev/sitemap-index.xml

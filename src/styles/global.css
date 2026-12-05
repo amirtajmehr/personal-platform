@@ -1,78 +1,112 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-/* Make the `dark:` variant respond to a `.dark` class instead of OS
-   preference, so the toggle in <ThemeToggle /> can override the system. */
+/* Self-hosted variable fonts from npm (pinned in the lockfile, no runtime requests to Google). */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource-variable/vazirmatn/wght.css';
+
+/* `dark:` follows the .dark class set before first paint (see BaseHead), so the toggle can override the OS. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------------------------------------------------------------------
-   Design tokens (light values). Edit these five colors to re-skin the
-   entire site — every component reads from the tokens below, nothing
-   hardcodes a hex value.
-   --------------------------------------------------------------------- */
+/* ------------------------------------------------------------------
+   Design tokens. Professional mode: graphite + Persian-tile turquoise.
+   Music mode ([data-area='music']): warmer surface + saffron accent.
+   All text/background pairs meet WCAG AA in both themes.
+   ------------------------------------------------------------------ */
 :root {
   color-scheme: light;
-
-  --paper: #f7f6f3; /* page background */
-  --ink: #15161b; /* primary text */
-  --ink-soft: #5b5d66; /* secondary text */
-  --signal: #3d3dff; /* the one accent color */
-  --line: #e4e2dc; /* borders, rules */
-  --surface: #efeeea; /* cards, raised panels */
+  --paper: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece5;
+  --ink: #16181c;
+  --ink-soft: #545a64;
+  --line: #e2ded4;
+  --signal: #0b7169; /* turquoise, AA on paper and surface */
+  --warm: #9a5900; /* saffron, AA on paper and surface */
+  --on-signal: #ffffff;
 }
-
 .dark {
   color-scheme: dark;
-
-  --paper: #101114;
-  --ink: #f2f1ed;
-  --ink-soft: #9a9ca6;
-  --signal: #7b7bff;
-  --line: #26272c;
-  --surface: #1a1b20;
+  --paper: #0d0f12;
+  --surface: #15181d;
+  --surface-2: #1c2027;
+  --ink: #eceae5;
+  --ink-soft: #a3a9b3;
+  --line: #262b33;
+  --signal: #2ec4b6;
+  --warm: #f2a93b;
+  --on-signal: #0d0f12;
+}
+[data-area='music'] {
+  --paper: #fbf6ec;
+  --surface: #fffdf8;
+  --surface-2: #f4ead8;
+  --line: #e8dcc4;
+  --signal: #9a5900;
+}
+.dark[data-area='music'] {
+  --paper: #120f0b;
+  --surface: #1c1712;
+  --surface-2: #261f17;
+  --line: #3a3024;
+  --signal: #f2a93b;
 }
 
-/* `inline` keeps these resolving against the live --paper/--ink/etc custom
-   properties above at runtime, instead of Tailwind inlining a static value
-   at build time — required for the .dark class swap to work. */
 @theme inline {
   --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
-  --color-signal: var(--signal);
   --color-line: var(--line);
-  --color-surface: var(--surface);
+  --color-signal: var(--signal);
+  --color-warm: var(--warm);
+  --color-on-signal: var(--on-signal);
 
-  /* Astro's Fonts API exposes the loaded families on --ff-* (see
-     astro.config.mjs). These map them to font-display / font-body /
-     font-mono utility classes. */
-  --font-display: var(--ff-display);
-  --font-body: var(--ff-body);
-  --font-mono: var(--ff-mono);
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-fa: 'Vazirmatn Variable', 'Noto Naskh Arabic', 'Geeza Pro', sans-serif;
 }
 
 @layer base {
   * {
     border-color: var(--color-line);
   }
-
+  html {
+    scroll-padding-top: 5rem;
+  }
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
-
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  a {
+    color: var(--color-signal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
   ::selection {
     background-color: var(--color-signal);
-    color: var(--color-paper);
+    color: var(--color-on-signal);
   }
-
   :focus-visible {
     outline: 2px solid var(--color-signal);
     outline-offset: 3px;
+    border-radius: 6px;
   }
-
   @media (prefers-reduced-motion: no-preference) {
     body {
       transition:
@@ -80,33 +114,115 @@
         color 200ms ease;
     }
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(*),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-      animation: none !important;
-    }
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6;
+  }
+  .card {
+    @apply bg-surface border-line flex flex-col gap-3 rounded-2xl border p-6;
+  }
+  a.card {
+    @apply text-ink no-underline transition hover:-translate-y-0.5 hover:border-signal motion-reduce:transition-none motion-reduce:hover:translate-y-0;
+  }
+  .lbl {
+    @apply text-ink-soft font-mono text-xs font-medium tracking-wider uppercase;
+  }
+  .chip {
+    @apply bg-surface-2 border-line text-ink inline-block rounded-full border px-2.5 py-1 font-mono text-xs;
+  }
+  .btn {
+    @apply border-line bg-surface text-ink inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-sm font-medium no-underline transition-colors hover:border-signal;
+  }
+  .btn-primary {
+    @apply bg-signal border-signal text-on-signal font-semibold hover:opacity-90;
+  }
+  .row {
+    @apply bg-surface-2 text-ink flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm no-underline;
   }
 }
 
-/* Tune @tailwindcss/typography to use the site's tokens instead of its
-   default gray scale, so rendered Markdown matches the rest of the page. */
+/* Rendered Markdown uses the site tokens. */
 .prose {
-  --tw-prose-body: var(--color-ink-soft);
+  --tw-prose-body: var(--color-ink);
   --tw-prose-headings: var(--color-ink);
   --tw-prose-bold: var(--color-ink);
   --tw-prose-links: var(--color-signal);
   --tw-prose-bullets: var(--color-signal);
+  --tw-prose-counters: var(--color-ink-soft);
   --tw-prose-hr: var(--color-line);
   --tw-prose-quotes: var(--color-ink);
   --tw-prose-quote-borders: var(--color-signal);
   --tw-prose-code: var(--color-ink);
+  --tw-prose-pre-bg: var(--color-surface-2);
+  --tw-prose-pre-code: var(--color-ink);
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line);
 }
-.prose :where(h2, h3, h4) {
-  font-family: var(--font-display);
+
+/* ---------- Song sheet: chord over Persian RTL lyric ----------
+   Each pair is a column; a word never breaks between its pairs.
+   Chords are LTR text (dir="ltr" lang="en"). */
+.word {
+  display: inline-flex;
+  white-space: nowrap;
 }
-.prose :where(a) {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+.pair {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: start;
+}
+.pair > [data-lyric] {
+  white-space: pre;
+}
+.pair > [data-chord] {
+  min-height: 1.75rem;
+  line-height: 1.75rem;
+  padding-left: 0.5ch;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-warm);
+}
+/* Inside a word a chord overhangs toward the reading direction, so it never pushes letters apart. */
+.pair.mid {
+  padding-top: 1.75rem;
+}
+.pair.mid > [data-chord] {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  white-space: nowrap;
+}
+.hide-chords [data-chord] {
+  visibility: hidden;
+}
+
+@media print {
+  header,
+  footer,
+  [data-no-print] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/* Decorative backgrounds as classes, not style="" attributes, so the hashed CSP needs no 'unsafe-inline'. */
+.hero-glow {
+  background: radial-gradient(
+    120% 140% at 100% 0%,
+    color-mix(in oklab, var(--color-signal) 14%, var(--color-surface)),
+    var(--color-surface) 55%
+  );
+}
+.hatch {
+  background: repeating-linear-gradient(45deg, var(--color-surface-2) 0 12px, var(--color-surface) 12px 24px);
+}
+.tint {
+  background: color-mix(in oklab, var(--color-signal) 8%, var(--color-surface));
 }
