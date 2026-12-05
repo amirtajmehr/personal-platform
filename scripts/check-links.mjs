@@ -21,8 +21,15 @@ for (let i = 0; i < 60 && !up; i++) {
 if (!up) { stop(); console.error('Preview server did not start. Did you run `pnpm build`?'); process.exit(1); }
 
 const broken = [];
+// 429 Too Many Requests means "slow down", not a dead link (LinkedIn throttles CI
+// runners), so it is reported as a warning. Every other failure still fails the check.
+const rateLimited = [];
 const checker = new LinkChecker();
-checker.on('link', (r) => { if (r.state === 'BROKEN') broken.push(`${r.status ?? 'ERR'} ${r.url} (on ${r.parent})`); });
+checker.on('link', (r) => {
+  if (r.state !== 'BROKEN') return;
+  const line = `${r.status ?? 'ERR'} ${r.url} (on ${r.parent})`;
+  (r.status === 429 ? rateLimited : broken).push(line);
+});
 const result = await checker.check({
   path: base,
   recurse: true,
@@ -32,5 +39,6 @@ const result = await checker.check({
 });
 stop();
 console.log(`Scanned ${result.links.length} links${offline ? ' (external skipped)' : ''}.`);
+if (rateLimited.length) console.warn(`Warning: rate-limited (429), not checked:\n${rateLimited.join('\n')}`);
 if (broken.length) { console.error(`Broken links:\n${broken.join('\n')}`); process.exit(1); }
 console.log('No broken links.');
