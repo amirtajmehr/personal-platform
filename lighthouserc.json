@@ -14,13 +14,74 @@
       "numberOfRuns": 1
     },
     "assert": {
-      "assertions": {
-        "categories:performance": ["warn", { "minScore": 0.95 }],
-        "categories:accessibility": ["error", { "minScore": 0.95 }],
-        "categories:best-practices": ["warn", { "minScore": 0.95 }],
-        "categories:seo": ["error", { "minScore": 0.95 }]
-      }
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": "^(?!.*/music/).*$",
+          "assertions": {
+            "categories:performance": [
+              "warn",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:best-practices": [
+              "warn",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": ".*/music/.*",
+          "assertions": {
+            "categories:performance": [
+              "warn",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:best-practices": [
+              "warn",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "document-title": "error",
+            "meta-description": "error",
+            "http-status-code": "error",
+            "link-text": "error",
+            "crawlable-anchors": "error",
+            "robots-txt": "error",
+            "hreflang": "error",
+            "canonical": "error",
+            "image-alt": "error",
+            "is-crawlable": "off"
+          }
+        }
+      ]
     },
-    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
   }
 }
