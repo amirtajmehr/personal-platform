@@ -13,9 +13,9 @@ One expandable home for Amir Tajmehr (MSc Computer Science, University of New Br
 3. Open-source users and engineers.
 4. Music fans and guitar players (separate area).
 
-**Positioning.** Professional credibility first. No single job title: one editable headline supported by four capability areas (Networking & infrastructure, Security, AI engineering, Full-stack & data). Each area separates professional experience, demonstrated projects and learning, and links to evidence.
+**Positioning.** A career site that shows four equal sides: Generative AI engineering, Full-stack development, Network engineering & security, and IT support & systems. One working headline. Each side links to proof, keeping confirmed experience (jobs), demonstrated projects, self-reported skills and current learning visibly separate. The site itself is proof of full-stack and AI-assisted work.
 
-**Separation of professional and music.** Music is its own area with its own entry (`/music`), navigation and colour mode. The professional site links to it once, quietly, so recruiters see a professional site and music fans get an entertainment space.
+**Music.** Built as its own area (own navigation and colour mode) but parked for V1: not linked or indexed, planned for a subdomain later.
 
 **Long term (not V1):** Job Tracker case study and safe public demo on fake data; freemium apps; multilingual UI; Music V1.1 (metronome, chord diagrams, tabs, text size), later auto-scroll, playback sync, tuner, AI chord recognition.
 

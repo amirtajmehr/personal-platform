@@ -6,10 +6,10 @@ Humans: read this too. It is the project's working memory.
 ## 1. Project in one paragraph
 
 Personal platform for **Amir Tajmehr** (MSc Computer Science, University of New Brunswick).
-Static Astro + TypeScript + Tailwind site. Two separate areas in one codebase:
+Static Astro + TypeScript + Tailwind site. V1 is a **career site**; the architecture stays expandable (knowledge, music, public apps).
 
-- **Professional** (`/`, `/professional`, `/resume`, `/projects`, `/knowledge`, `/about`): for recruiters, ATS tools and AI assistants. Four capability areas: Networking & infrastructure, Security, AI engineering, Full-stack & data. Every claim links to evidence.
-- **Music** (`/music`, `/music/[song]`): an entertainment space with its own nav and saffron colour mode (`data-area="music"`). Persian RTL lyrics with LTR chords, transpose only in V1.
+- **Professional** (`/`, `/professional`, `/resume`, `/projects`, `/knowledge`, `/about`): for recruiters, ATS tools and AI assistants. Four equal sides: Generative AI engineering, Full-stack development, Network engineering & security, IT support & systems. Jobs are shown as experience, things built as projects, courses as learning; skills are labelled self-reported.
+- **Music** (`/music`, `/music/[song]`): built but **parked** (`FEATURES.music = false`): not linked, `noindex`, out of the sitemap, until it moves to a subdomain.
 
 Product docs: [docs/PRD.md](docs/PRD.md) (what and why), [docs/PROJECT.md](docs/PROJECT.md) (status, decisions, backlog), [docs/adr/](docs/adr/).
 
@@ -17,14 +17,15 @@ Product docs: [docs/PRD.md](docs/PRD.md) (what and why), [docs/PROJECT.md](docs/
 
 1. **Never invent facts** about Amir: employers, dates, titles, credentials, numbers. Unknown = placeholder (`placeholder: true` / `confirmed: false`), which renders a visible "To confirm" badge.
 2. **One content source.** Identity lives in `src/site.config.ts`; everything else in `src/content/` and `src/data/`. Never hard-code profile facts in pages. The résumé (HTML/TXT/PDF/DOCX), JSON-LD, `projects.json`, `skills.json` and `llms.txt` are generated from it.
-3. **Keep the areas separate.** Professional pages never feature music content beyond the single quiet link; Music pages use `area="music"` on `BaseLayout`.
-4. **Songs need a rights value** (`own`, `licensed`, `public-domain`). The build fails without it. Never add copyrighted lyrics without written permission.
-5. **No backend, database, auth, analytics cookies, paid AI APIs or secrets** in V1. No `.env` files in git.
-6. **CSP stays strict.** No `style="..."` attributes, no inline event handlers, no third-party scripts or fonts. Use classes and bundled `<script>`s.
-7. **Accessibility is a gate**: axe clean in light and dark, 44px touch targets, 360px width without sideways scroll, visible focus, links underlined in text.
-8. **Prefer existing deterministic tools** over custom code; justify any new dependency (licence, size, maintenance) in the PR. GPL code is build-time only (e.g. ChordSheetJS).
-9. **Small PRs**, one ticket each, on a branch named `<tool>/<ticket-id>-<slug>` (e.g. `claude/PW-12-project-filter`). Never push to `main`.
-10. **Never** disable a test, lower a threshold or skip a hook to get green.
+3. **Keep the areas separate.** Professional pages don't link to Music while `FEATURES.music` is false; Music pages use `area="music"` on `BaseLayout`.
+4. **Separate evidence types.** Experience = paid jobs only; projects = things Amir built; learning = courses. Never present a project or course as job experience, and never pad a category with invented projects.
+5. **Songs need a rights value** (`own`, `licensed`, `public-domain`). The build fails without it. Never add copyrighted lyrics without written permission.
+6. **No backend, database, auth, analytics cookies, paid AI APIs or secrets** in V1. No `.env` files in git.
+7. **CSP stays strict.** No `style="..."` attributes, no inline event handlers, no third-party scripts or fonts. Use classes and bundled `<script>`s.
+8. **Accessibility is a gate**: axe clean in light and dark, 44px touch targets, 360px width without sideways scroll, visible focus, links underlined in text.
+9. **Prefer existing deterministic tools** over custom code; justify any new dependency (licence, size, maintenance) in the PR. GPL code is build-time only (e.g. ChordSheetJS).
+10. **Small PRs**, one ticket each, on a branch named `<tool>/<ticket-id>-<slug>` (e.g. `claude/PW-12-project-filter`). Never push to `main`.
+11. **Never** disable a test, lower a threshold or skip a hook to get green.
 
 ## 3. Commands
 

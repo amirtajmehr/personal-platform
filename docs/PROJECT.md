@@ -1,18 +1,18 @@
 # PROJECT: status, decisions, backlog
 
-Last updated: 5 Dec 2026 (V1 preview built by Claude Code).
+Last updated: 5 Dec 2026 (career content from Amir applied).
 
 ## Status
 
-V1 is built and passes all local gates: type check, 14 unit tests, build, 42 Playwright tests (smoke, behaviour, axe light + dark on 11 pages), internal link check, dependency audit (0 vulnerabilities). Not deployed. No GitHub remote yet.
+V1 is built and passes all local gates: type check, 14 unit tests, build, 39 Playwright tests (smoke, behaviour, axe light + dark on 10 pages), internal link check, dependency audit (0 vulnerabilities). Not deployed. No GitHub remote yet (Amir will create a private repo).
 
 ## Decisions taken in V1 (flagged for Amir)
 
 | # | Decision | Why | Change it in |
 |---|---|---|---|
-| D1 | Headline "Computer Science Professional · Software, Infrastructure & Applied AI", shown with a "Draft headline" badge | Open decision; ChatGPT's proposal used as default | `src/site.config.ts` → `headline` |
-| D2 | No Job Tracker case study in V1; project card reserved ("Coming later", no page) | Amir: Job Tracker comes later | `src/content/projects/job-tracker.md` |
-| D3 | Music is a separate area: own nav, saffron colour mode, one quiet link from the homepage | Amir: separate professional CS from music | `src/components/Header.astro`, `BaseLayout area="music"` |
+| D1 | Headline "Computer Science Professional · Software, Infrastructure & Applied AI" | Approved by Amir as a working headline | `src/site.config.ts` → `headline` |
+| D2 | Job Tracker shown as a project card, no case-study page until it is sanitized | Amir: public release needs security and data sanitization | `src/content/projects/job-tracker.md` |
+| D3 | Music area built but parked (not linked, noindex) | Career site first; music later on a subdomain | `FEATURES.music` in `src/site.config.ts` |
 | D4 | First song: Hafez, "بیا تا گل برافشانیم" (public-domain poem) with a **sample** chord arrangement | Only cleared content; Amir's arrangement to replace it | `src/content/songs/*.cho` |
 | D5 | Fonts self-hosted from npm (@fontsource-variable) instead of Astro's Google provider | Reproducible offline builds, no Google requests | `src/styles/global.css` |
 | D6 | Own 40-line transposer instead of tonal | Tiny, tested, no client dependency | `src/lib/transpose.ts` |
@@ -21,20 +21,26 @@ V1 is built and passes all local gates: type check, 14 unit tests, build, 42 Pla
 | D9 | Placeholder production URL `https://amirtajmehr.pages.dev` | Domain undecided | `SITE_URL` env / `astro.config.mjs`, `public/robots.txt` |
 | D10 | Starter's third-party AI skill lock file (`skills-lock.json`) removed | Not needed; unreviewed external skill | — |
 
-## Needs Amir (placeholders on the site)
+## Content update (5 Dec 2026, from Amir's PW-00 answers)
 
-- [ ] Approve or replace the headline (D1)
-- [ ] LinkedIn URL and contact email
-- [ ] Portrait photo
-- [ ] Location and work preferences, target roles
-- [ ] Experience timeline from the CV (roles, organisations, dates, results)
-- [ ] MSc years and thesis topic
-- [ ] Certifications with verification links
-- [ ] Real projects to replace the samples: Network labs, Security lab, LLM experiments, MSc research
-- [ ] Capability keywords per area
-- [ ] Review the two Knowledge articles (marked "Draft for review")
-- [ ] Music: own chord arrangement or recordings; guitar bio
-- [ ] Domain name; Cloudflare Pages account
+- Four equal sides on the homepage: Generative AI engineering, Full-stack development, Network engineering & security, IT support & systems. Each lists experience, projects and learning separately; skills labelled self-reported.
+- Real experience (UNB TA; ParsOnline Network Engineer and Network Specialist; Hacettepe RA and TA), education (MSc CS UNB 2022–2024; Master's IS Hacettepe 2016–2019), CCNA, current learning, target roles.
+- Projects limited to what Amir listed: Shora Center, Royal Complex lab, Job Tracker, AI Résumé Tailor, E-Train, FPL Companion, this platform. Sample projects and the chord-renderer project removed.
+- Music area parked (FEATURES.music = false), planned for a subdomain. Headline approved as a working headline. Photo-free layout by default (set SITE.photo to show a portrait).
+
+## Needs Amir
+
+- [ ] Confirm the email can be public; GitHub URL
+- [ ] IT support experience details (which roles; shown as "To confirm" today)
+- [ ] ParsOnline Data Specialist role (Jan–Nov 2022): confirm responsibilities and the date overlap (not shown yet)
+- [ ] Microsoft server credential: exact title (not shown yet); CCNA date and verification link
+- [ ] Shora Center architecture, responsibilities, results; E-Train stack and status; FPL status
+- [ ] Repo URLs and screenshots for projects
+- [ ] Thesis / research topics (optional)
+- [ ] Location to show (not shown today); optional portrait
+- [ ] Role-specific résumés (network, IT support, software): the site has one general résumé
+- [ ] Review the "How this site is built" article
+- [ ] Domain (amirtajmehr.com is a candidate; check price and renewal before buying)
 
 ## Backlog
 
