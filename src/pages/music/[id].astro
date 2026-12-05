@@ -1,0 +1,135 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import { creativeWorkJsonLd } from '@/lib/jsonld';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('songs');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+interface Props {
+  entry: CollectionEntry<'songs'>;
+}
+const { entry } = Astro.props;
+const s = entry.data;
+const capo = s.capo === '0' || s.capo === '' ? 'None' : `Fret ${s.capo}`;
+const rightsLabel = { own: 'Own work', licensed: 'Licensed', 'public-domain': 'Public domain' }[s.rights];
+const jsonLd = [
+  creativeWorkJsonLd({
+    type: 'MusicComposition',
+    name: s.title,
+    description: `${s.subtitle}. Chords in ${s.key}, ${s.tempo} BPM.`,
+    url: new URL(Astro.url.pathname, Astro.site),
+    inLanguage: s.language,
+  }),
+];
+---
+
+<BaseLayout area="music" title={`${s.title} · chords`} description={`Guitar chords for ${s.subtitle}, key of ${s.key}, ${s.tempo} BPM.`} jsonLd={jsonLd}>
+  <nav class="text-ink-soft text-sm" aria-label="Breadcrumb"><a href="/music">Music</a> / Songs</nav>
+  <header class="border-line mt-4 border-b pb-6">
+    <h1 class="font-fa text-4xl leading-tight font-semibold sm:text-5xl" lang={s.language} dir="rtl">{s.title}</h1>
+    <p class="text-ink-soft mt-2">{s.artist} · {s.subtitle}</p>
+    <dl class="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+      <div><dt class="text-ink-soft">Key</dt><dd class="font-mono font-semibold" data-meta="key" aria-live="polite">{s.key}</dd></div>
+      <div><dt class="text-ink-soft">Tempo</dt><dd class="font-semibold" data-meta="tempo">{s.tempo} BPM</dd></div>
+      <div><dt class="text-ink-soft">Time</dt><dd class="font-semibold" data-meta="time">{s.time}</dd></div>
+      <div><dt class="text-ink-soft">Capo</dt><dd class="font-semibold" data-meta="capo">{capo}</dd></div>
+      <div><dt class="text-ink-soft">Rights</dt><dd class="font-semibold" data-meta="rights">{rightsLabel}</dd></div>
+    </dl>
+  </header>
+
+  <div class="mt-6 flex flex-wrap items-center gap-3" data-song-tools hidden>
+    <div class="bg-surface-2 border-line flex items-center gap-1 rounded-xl border p-1" role="group" aria-label="Transpose">
+      <button type="button" class="hover:bg-surface min-h-11 min-w-11 rounded-lg text-lg font-semibold" data-transpose="-1" aria-label="Transpose down a semitone">−</button>
+      <output class="min-w-24 text-center font-mono text-sm font-semibold" data-transpose-label>Original</output>
+      <button type="button" class="hover:bg-surface min-h-11 min-w-11 rounded-lg text-lg font-semibold" data-transpose="1" aria-label="Transpose up a semitone">+</button>
+    </div>
+    <button type="button" class="btn" data-transpose-reset>Reset</button>
+    <label class="btn cursor-pointer"><input type="checkbox" checked data-toggle-chords class="accent-[var(--color-signal)]" /> Show chords</label>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <article
+      class="card font-fa text-xl sm:text-2xl lg:col-span-8"
+      lang={s.language}
+      dir="rtl"
+      data-song
+      data-key={s.key}
+    >
+      {
+        s.sections.map((section, i) => (
+          <section aria-labelledby={`s-${i}`} class="mb-6">
+            <h2 id={`s-${i}`} lang="en" dir="ltr" class="text-ink-soft mb-2 text-start font-body text-sm font-semibold">
+              {section.label}
+            </h2>
+            {section.lines.map((words) => (
+              <p data-line class="mb-4 flex flex-wrap leading-snug">
+                {words.map((word) => (
+                  <span class="word">
+                    {word.map((p) => (
+                      <span data-pair class:list={['pair', { mid: p.midWord }]}>
+                        <span data-chord data-original={p.chord} lang="en" dir="ltr">{p.chord}</span>
+                        <span data-lyric>{p.lyric}</span>
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </p>
+            ))}
+          </section>
+        ))
+      }
+    </article>
+    <aside class="flex flex-col gap-4 lg:col-span-4">
+      <div class="card">
+        <h2 class="lbl">Rights</h2>
+        <p class="m-0 text-sm">{s.rightsNote}</p>
+        {s.arrangementPlaceholder && <p class="m-0"><Placeholder label="Sample arrangement" /></p>}
+      </div>
+      <div class="card">
+        <h2 class="lbl">Coming in V1.1</h2>
+        <p class="text-ink-soft m-0 text-sm">Metronome, chord diagrams, tabs and text size.</p>
+        <h2 class="lbl mt-2">Later</h2>
+        <p class="text-ink-soft m-0 text-sm">Auto-scroll, playback sync, tuner, AI chord recognition.</p>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
+
+<script>
+  import { transposeChord, transposeKey, prefersFlats } from '@/lib/transpose';
+
+  const song = document.querySelector<HTMLElement>('[data-song]');
+  const tools = document.querySelector<HTMLElement>('[data-song-tools]');
+  if (song && tools) {
+    tools.hidden = false;
+    const original = song.dataset.key ?? '';
+    const keyEl = document.querySelector<HTMLElement>('[data-meta="key"]');
+    const label = tools.querySelector<HTMLOutputElement>('[data-transpose-label]')!;
+    const chords = [...song.querySelectorAll<HTMLElement>('[data-chord]')];
+    let steps = 0;
+    const render = () => {
+      const key = transposeKey(original, steps);
+      const flats = prefersFlats(key);
+      for (const c of chords) c.textContent = transposeChord(c.dataset.original ?? '', steps, flats);
+      if (keyEl) keyEl.textContent = key;
+      const n = ((steps % 12) + 12) % 12;
+      label.textContent = n === 0 ? 'Original' : `${steps > 0 ? '+' : ''}${steps} · ${key}`;
+    };
+    tools.querySelectorAll<HTMLButtonElement>('[data-transpose]').forEach((b) =>
+      b.addEventListener('click', () => {
+        steps = Math.max(-11, Math.min(11, steps + Number(b.dataset.transpose)));
+        render();
+      }),
+    );
+    tools.querySelector('[data-transpose-reset]')?.addEventListener('click', () => {
+      steps = 0;
+      render();
+    });
+    tools.querySelector<HTMLInputElement>('[data-toggle-chords]')?.addEventListener('change', (e) => {
+      song.classList.toggle('hide-chords', !(e.target as HTMLInputElement).checked);
+    });
+  }
+</script>
