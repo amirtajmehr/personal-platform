@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SITE } from '@/site.config';
+import { SITE, visibleStatus } from '@/site.config';
 import { getCapabilities, getProjects } from '@/lib/content';
 
 // Optional, low priority (see docs/PRD.md). Generated from the same source as the pages.
@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...caps.map((c) => `- ${c.data.name}: ${c.data.skills.join(', ')}. Evidence: ${c.data.evidence.map((e) => `${e.type}: ${e.label}`).join('; ')}`),
     '',
     '## Projects',
-    ...projects.map((p) => `- [${p.data.title}](${u(p.data.hasCaseStudy ? `/projects/${p.id}/` : `/projects/#${p.id}`)}) (${p.data.status}): ${p.data.summary}`),
+    ...projects.map((p) => `- [${p.data.title}](${u(p.data.hasCaseStudy ? `/projects/${p.id}/` : `/projects/#${p.id}`)})${visibleStatus(p.data.status) ? ` (${p.data.status})` : ''}: ${p.data.summary}`),
     '',
     '## Key pages',
     `- [Résumé](${u('/resume/')}) · [TXT](${u('/resume.txt')}) · [PDF](${u('/resume.pdf')})`,

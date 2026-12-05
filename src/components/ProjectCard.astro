@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Placeholder from '@/components/Placeholder.astro';
+import { visibleStatus } from '@/site.config';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -21,10 +22,14 @@ const dot: Record<string, string> = {
     {placeholder && <Placeholder label="Sample" class="ml-1" />}
   </h3>
   <p class="text-ink-soft m-0">{summary}</p>
-  <span class="flex items-center gap-2 text-sm">
-    <span class:list={['inline-block h-2 w-2 rounded-full', dot[status] ?? 'bg-warm']} aria-hidden="true"></span>
-    {status}
-  </span>
+  {
+    visibleStatus(status) && (
+      <span class="flex items-center gap-2 text-sm">
+        <span class:list={['inline-block h-2 w-2 rounded-full', dot[status] ?? 'bg-warm']} aria-hidden="true"></span>
+        {status}
+      </span>
+    )
+  }
   {
     stack.length > 0 && (
       <ul class="flex flex-wrap gap-1.5" aria-label="Stack">

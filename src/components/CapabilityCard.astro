@@ -1,12 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Placeholder from '@/components/Placeholder.astro';
+import { FEATURES } from '@/site.config';
 
 interface Props {
   cap: CollectionEntry<'capabilities'>;
 }
 const { cap } = Astro.props;
-const { name, skills, evidence } = cap.data;
+const { name, skills } = cap.data;
+// Unconfirmed evidence is hidden (and not counted) while placeholders are off.
+const evidence = cap.data.evidence.filter((e) => !e.placeholder || FEATURES.placeholders);
 const typeLabel = { experience: 'Experience', project: 'Project', learning: 'Learning' } as const;
 const counts = (['experience', 'project', 'learning'] as const).map((t) => ({
   t,

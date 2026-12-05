@@ -24,10 +24,15 @@ export interface ResumeInput {
   certifications: { name: string; issuer: string; year: string | null; verifyUrl: string | null; placeholder: boolean }[];
   projects: { title: string; summary: string; placeholder: boolean }[];
   siteUrl: string;
+  /** Drop unconfirmed items instead of marking them (launch mode). */
+  hideUnconfirmed?: boolean;
 }
 
 export function buildResume(input: ResumeInput): ResumeModel {
-  const contacts = Object.values(SITE.social).map((s) => ({ label: s.label, value: s.href ?? '[to add]' }));
+  const hide = input.hideUnconfirmed ?? false;
+  const contacts = Object.values(SITE.social)
+    .filter((s) => s.href !== null || !hide)
+    .map((s) => ({ label: s.label, value: s.href ?? '[to add]' }));
   contacts.push({ label: 'Website', value: input.siteUrl });
   return {
     name: SITE.name,
@@ -36,18 +41,18 @@ export function buildResume(input: ResumeInput): ResumeModel {
     summary: SITE.summary,
     education: SITE.education.map((e) => `${e.degree}, ${e.school}, ${e.country} (${e.dates})`),
     skills: input.capabilities.map((c) => ({ area: c.name, items: c.skills })),
-    experience: input.experience.map((e) => ({
+    experience: input.experience.filter((e) => !e.placeholder || !hide).map((e) => ({
       title: mark(`${e.role}, ${e.organisation}`, e.placeholder),
       dates: e.dates,
       bullets: e.achievements,
       placeholder: e.placeholder,
     })),
     targetRoles: SITE.targetRoles.join(' · '),
-    certifications: input.certifications.map((c) =>
+    certifications: input.certifications.filter((c) => !c.placeholder || !hide).map((c) =>
       mark(`${c.name}, ${c.issuer}${c.year ? `, ${c.year}` : ''}${c.verifyUrl ? ` (verify: ${c.verifyUrl})` : ''}`, c.placeholder),
     ),
     learning: [...SITE.learning],
-    projects: input.projects.map((p) => mark(`${p.title}: ${p.summary}`, p.placeholder)),
+    projects: input.projects.filter((p) => !p.placeholder || !hide).map((p) => mark(`${p.title}: ${p.summary}`, p.placeholder)),
   };
 }
 

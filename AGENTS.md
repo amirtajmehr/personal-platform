@@ -15,7 +15,7 @@ Product docs: [docs/PRD.md](docs/PRD.md) (what and why), [docs/PROJECT.md](docs/
 
 ## 2. Hard rules (all tools)
 
-1. **Never invent facts** about Amir: employers, dates, titles, credentials, numbers. Unknown = placeholder (`placeholder: true` / `confirmed: false`), which renders a visible "To confirm" badge.
+1. **Never invent facts** about Amir: employers, dates, titles, credentials, numbers. Unknown = placeholder (`placeholder: true` / `confirmed: false`), which renders a visible "To confirm" badge. For launch, `FEATURES.placeholders = false` hides those badges and unconfirmed items so the live site shows only confirmed facts; set it to `true` to see every gap.
 2. **One content source.** Identity lives in `src/site.config.ts`; everything else in `src/content/` and `src/data/`. Never hard-code profile facts in pages. The résumé (HTML/TXT/PDF/DOCX), JSON-LD, `projects.json`, `skills.json` and `llms.txt` are generated from it.
 3. **Keep the areas separate.** Professional pages don't link to Music while `FEATURES.music` is false; Music pages use `area="music"` on `BaseLayout`.
 4. **Separate evidence types.** Experience = paid jobs only; projects = things Amir built; learning = courses. Never present a project or course as job experience, and never pad a category with invented projects.

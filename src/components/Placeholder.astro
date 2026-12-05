@@ -1,17 +1,19 @@
 ---
 // Visible marker for content Amir has not confirmed yet. Search the repo for
 // `placeholder` / `confirmed: false` to find every one before launch.
+// Renders nothing while FEATURES.placeholders is false.
 interface Props {
   label?: string;
   class?: string;
 }
+import { FEATURES } from '@/site.config';
 const { label = 'To confirm', class: className } = Astro.props;
 ---
 
-<span
+{FEATURES.placeholders && <span
   data-placeholder
   class:list={[
     'border-warm text-warm inline-flex items-center rounded-full border border-dashed px-2 py-0.5 align-middle font-mono text-[11px] leading-4 font-medium tracking-wide whitespace-nowrap normal-case',
     className,
   ]}>{label}</span
->
+>}

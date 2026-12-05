@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getProjects } from '@/lib/content';
+import { visibleStatus } from '@/site.config';
 
 export const GET: APIRoute = async ({ site }) => {
   const projects = (await getProjects()).map(({ id, data }) => ({
@@ -7,7 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
     title: data.title,
     summary: data.summary,
     categories: data.categories,
-    status: data.status,
+    status: visibleStatus(data.status),
     stack: data.stack,
     proves: data.proves,
     placeholder: data.placeholder,

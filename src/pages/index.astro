@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import CapabilityCard from '@/components/CapabilityCard.astro';
 import Placeholder from '@/components/Placeholder.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
-import { SITE } from '@/site.config';
+import { SITE, visibleStatus } from '@/site.config';
 import { getCollection } from 'astro:content';
 import { getCapabilities, getProjects, getKnowledge, getExperience } from '@/lib/content';
 
@@ -85,7 +85,7 @@ const certs = await getCollection('certifications');
                   <b>{p.data.title}</b> <span class="text-ink-soft">· {p.data.categories[0]}</span>
                   {p.data.placeholder && <Placeholder label="Sample" class="ml-1" />}
                 </span>
-                <span class="text-ink-soft shrink-0">{p.data.status}</span>
+                <span class="text-ink-soft shrink-0">{visibleStatus(p.data.status)}</span>
               </a>
             </li>
           ))

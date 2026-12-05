@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Placeholder from '@/components/Placeholder.astro';
 import { creativeWorkJsonLd } from '@/lib/jsonld';
+import { visibleStatus } from '@/site.config';
 
 export async function getStaticPaths() {
   const entries = await getCollection('projects', ({ data }) => data.hasCaseStudy);
@@ -28,7 +29,7 @@ const jsonLd = [creativeWorkJsonLd({ name: title, description: summary, url: new
     </h1>
     <p class="text-ink-soft mt-3 text-lg">{summary}</p>
     <dl class="border-line text-ink-soft mt-6 flex flex-wrap gap-x-8 gap-y-2 border-y py-4 text-sm">
-      <div><dt class="inline font-medium">Status:</dt> <dd class="inline">{status}</dd></div>
+      {visibleStatus(status) && <div><dt class="inline font-medium">Status:</dt> <dd class="inline">{status}</dd></div>}
       <div><dt class="inline font-medium">Stack:</dt> <dd class="inline">{stack.join(', ')}</dd></div>
       <div><dt class="inline font-medium">Proves:</dt> <dd class="inline">{proves}</dd></div>
     </dl>

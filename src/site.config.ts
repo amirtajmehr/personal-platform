@@ -3,6 +3,7 @@
 //
 // Rules: only facts Amir has confirmed. Anything unconfirmed is null or
 // `confirmed: false` and renders a visible badge, or is left out.
+// FEATURES.placeholders = false hides those badges and items for launch.
 
 export interface SocialLink {
   label: string;
@@ -72,7 +73,17 @@ export const SITE = {
  */
 export const FEATURES = {
   music: false,
+  /**
+   * Show "To confirm" badges and "(to add)" links for unconfirmed content.
+   * false (launch mode, Amir 5 Dec 2026): unconfirmed items are hidden, so the
+   * live site shows only confirmed facts. Set true to see every gap again.
+   */
+  placeholders: false,
 } as const;
+
+/** Project status to show, or null when it is unconfirmed and placeholders are hidden. */
+export const visibleStatus = (status: string): string | null =>
+  status === 'Status to confirm' && !FEATURES.placeholders ? null : status;
 
 export const NAV_LINKS = [
   { label: 'Professional', href: '/professional' },
@@ -98,4 +109,5 @@ export const PROJECT_CATEGORIES = [
 ] as const;
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
-export const socialLinks = (): SocialLink[] => Object.values(SITE.social);
+export const socialLinks = (): SocialLink[] =>
+  Object.values(SITE.social).filter((s) => s.href !== null || FEATURES.placeholders);
