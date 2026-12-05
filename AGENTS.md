@@ -237,6 +237,23 @@ src/pages/music/[id].astro, tests/unit/song.test.ts, tests/e2e/smoke.spec.ts
 **Done when:** answer pasted back to Amir for approval.
 ```
 
+## Code Review Rules
+
+Codex reads this section when it reviews a PR. Flag as P0/P1:
+
+### Facts and content
+- Any employer, date, title, credential or number about Amir that is not already in `src/site.config.ts`, `src/data/` or `src/content/`, or not marked as a placeholder.
+- Professional pages linking to Music while `FEATURES.music` is false.
+
+### Security and privacy
+- Inline `style=` attributes, inline scripts or event handlers, third-party scripts, fonts or requests (they break the CSP).
+- Secrets, `.env` files, a phone number or private email in the repo.
+
+### Tests
+- A test skipped, deleted or weakened, or a threshold lowered, to get green.
+
+Workflow for humans and tools: [docs/WORKFLOW.md](docs/WORKFLOW.md).
+
 ## 7. Commit and PR conventions
 
 - Conventional commits: `feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:`; include the ticket ID, e.g. `feat(music): transpose buttons (PW-9)`.
