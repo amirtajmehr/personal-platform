@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Marked from '@/components/Marked.astro';
+import { loadResume } from '@/lib/resume-data';
+
+const r = await loadResume(Astro.site);
+---
+
+<BaseLayout title="Résumé" description={`Résumé of ${r.name}: ${r.summary}`}>
+  <div class="mb-7 flex flex-col gap-3" data-no-print>
+    <span class="lbl">Professional</span>
+    <h1 class="text-4xl font-bold sm:text-5xl">Résumé</h1>
+    <p class="text-ink-soft m-0 max-w-2xl text-lg">Plain, semantic and ATS-friendly. Every download is generated from the same source as this page.</p>
+    <div class="flex flex-wrap gap-2.5">
+      <a class="btn btn-primary" href="/resume.pdf" download>Download PDF</a>
+      <a class="btn" href="/resume.docx" download>DOCX</a>
+      <a class="btn" href="/resume.txt">TXT</a>
+    </div>
+  </div>
+
+  <article class="bg-surface border-line max-w-3xl rounded-2xl border p-6 sm:p-12" data-resume>
+    <header>
+      <h2 class="text-3xl font-bold">{r.name}</h2>
+      <p class="text-ink-soft mt-1.5"><Marked text={r.headline} /></p>
+      <p class="text-ink-soft mt-1 text-sm"><Marked text={r.location} /></p>
+      <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        {
+          r.contacts.map((c) => (
+            <li>
+              {c.value.startsWith('http') ? <a href={c.value}>{c.label}</a> : <span class="text-ink-soft">{c.label} <span class="text-warm">(to add)</span></span>}
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+
+    <section aria-labelledby="r-summary">
+      <h3 id="r-summary" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Summary</h3>
+      <p class="m-0">{r.summary}</p>
+    </section>
+    <section aria-labelledby="r-edu">
+      <h3 id="r-edu" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Education</h3>
+      {r.education.map((e) => <p class="m-0"><b>{e}</b></p>)}
+    </section>
+    <section aria-labelledby="r-skills">
+      <h3 id="r-skills" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Skills</h3>
+      <ul class="list-disc space-y-1 pl-5">{r.skills.map((s) => <li><b>{s.area}:</b> {s.items.join(', ')}</li>)}</ul>
+    </section>
+    <section aria-labelledby="r-exp">
+      <h3 id="r-exp" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Experience</h3>
+      <ol class="border-line flex flex-col gap-4 border-l-2 pl-5">
+        {
+          r.experience.map((e) => (
+            <li>
+              <b><Marked text={e.title} /></b> <span class="text-ink-soft text-sm">· {e.dates}</span>
+              <ul class="text-ink-soft list-disc pl-5 text-sm">{e.bullets.map((b) => <li>{b}</li>)}</ul>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <section aria-labelledby="r-roles">
+      <h3 id="r-roles" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Target roles</h3>
+      <p class="m-0"><Marked text={r.targetRoles} /></p>
+    </section>
+    <section aria-labelledby="r-certs">
+      <h3 id="r-certs" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Certifications</h3>
+      <ul class="list-disc pl-5">{r.certifications.map((c) => <li><Marked text={c} /></li>)}</ul>
+    </section>
+    <section aria-labelledby="r-proj">
+      <h3 id="r-proj" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Selected projects</h3>
+      <ul class="list-disc space-y-1 pl-5">{r.projects.map((p) => <li><Marked text={p} /></li>)}</ul>
+    </section>
+  </article>
+</BaseLayout>
