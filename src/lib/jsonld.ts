@@ -9,7 +9,7 @@ export function personJsonLd(site: URL | undefined) {
     url: base,
     description: SITE.summary,
     jobTitle: SITE.headline.text,
-    alumniOf: { '@type': 'CollegeOrUniversity', name: SITE.university },
+    alumniOf: SITE.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'degree',

@@ -13,14 +13,14 @@ const model = buildResume({
 describe('résumé', () => {
   it('text output is in ATS reading order', () => {
     const txt = resumeToText(model);
-    const order = ['Amir Tajmehr', 'SUMMARY', 'EDUCATION', 'SKILLS', 'EXPERIENCE', 'TARGET ROLES', 'CERTIFICATIONS', 'SELECTED PROJECTS'];
+    const order = ['Amir Tajmehr', 'SUMMARY', 'EDUCATION', 'SKILLS', 'EXPERIENCE', 'TARGET ROLES', 'CERTIFICATIONS', 'CURRENT LEARNING', 'SELECTED PROJECTS'];
     const idx = order.map((s) => txt.indexOf(s));
     expect(idx.every((i) => i >= 0)).toBe(true);
     expect([...idx].sort((a, b) => a - b)).toEqual(idx);
   });
   it('marks placeholders instead of inventing facts', () => {
     expect(resumeToText(model)).toContain('Role title, Org [to confirm]');
-    expect(resumeToText(model)).toContain('LinkedIn: [to add]');
+    expect(resumeToText(model)).toContain('Email: [to add]');
   });
   it('produces a text-based PDF and a DOCX', async () => {
     const pdf = Buffer.from(await resumeToPdf(model));

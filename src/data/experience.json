@@ -1,24 +1,42 @@
 [
   {
-    "id": "role-1",
+    "id": "unb-ta",
     "order": 1,
-    "role": "Role title",
-    "organisation": "Organisation",
-    "dates": "Dates",
-    "achievements": [
-      "Two or three results with numbers, from Amir's CV."
-    ],
-    "placeholder": true
+    "role": "Teaching Assistant, Network Modelling",
+    "organisation": "University of New Brunswick, Canada",
+    "dates": "Sep 2023 – May 2024",
+    "achievements": []
   },
   {
-    "id": "role-2",
+    "id": "parsonline-engineer",
     "order": 2,
-    "role": "IT support / networking role",
-    "organisation": "Organisation",
-    "dates": "Dates",
-    "achievements": [
-      "IT support, networking and infrastructure work (details from Amir's CV)."
-    ],
-    "placeholder": true
+    "role": "Network Engineer",
+    "organisation": "ParsOnline (ISP), Iran",
+    "dates": "Jan 2021 – Jun 2022",
+    "achievements": ["Cisco networking, routing, troubleshooting, connectivity and network operations."]
+  },
+  {
+    "id": "parsonline-specialist",
+    "order": 3,
+    "role": "Network Specialist",
+    "organisation": "ParsOnline (ISP), Iran",
+    "dates": "Feb 2019 – Dec 2020",
+    "achievements": []
+  },
+  {
+    "id": "hacettepe-ra",
+    "order": 4,
+    "role": "Research Assistant",
+    "organisation": "Hacettepe University, Turkey",
+    "dates": "Sep 2017 – Jul 2019",
+    "achievements": []
+  },
+  {
+    "id": "hacettepe-ta",
+    "order": 5,
+    "role": "Teaching Assistant",
+    "organisation": "Hacettepe University, Turkey",
+    "dates": "Sep 2016 – Jul 2018",
+    "achievements": []
   }
 ]

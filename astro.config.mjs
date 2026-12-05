@@ -10,7 +10,8 @@ const SITE_URL = process.env.SITE_URL ?? 'https://amirtajmehr.pages.dev';
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  // The parked Music area (src/site.config.ts → FEATURES.music) stays out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/music') })],
   prefetch: true,
 
   // Astro hashes every inline script and style it emits and writes a CSP <meta>.

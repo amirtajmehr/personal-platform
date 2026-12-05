@@ -13,8 +13,8 @@ const capabilities = defineCollection({
   schema: z.object({
     order: z.number(),
     name: z.string(),
+    /** Self-reported skills; evidence below shows where they come from. */
     skills: z.array(z.string()).min(1),
-    skillsConfirmed: z.boolean().default(false),
     evidence: z
       .array(
         z.object({
@@ -46,7 +46,7 @@ const certifications = defineCollection({
   schema: z.object({
     name: z.string(),
     issuer: z.string(),
-    year: z.string(),
+    year: z.string().nullable(),
     verifyUrl: z.url().nullable(),
     placeholder: z.boolean().default(false),
   }),
@@ -58,12 +58,12 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string().max(200),
     categories: z.array(z.enum(PROJECT_CATEGORIES)).min(1),
-    status: z.enum(['Building', 'Ongoing', 'Completed', 'Planned', 'Coming later']),
+    status: z.enum(['Professional project', 'Lab', 'Active development', 'Building', 'Prototype', 'Completed', 'Status to confirm']),
     stack: z.array(z.string()).default([]),
     proves: z.string(),
     order: z.number().default(100),
     featured: z.boolean().default(false),
-    /** false = card only, no case-study page yet (e.g. Job Tracker slot). */
+    /** false = card only, no case-study page yet. */
     hasCaseStudy: z.boolean().default(true),
     placeholder: z.boolean().default(false),
     repo: z.url().optional(),

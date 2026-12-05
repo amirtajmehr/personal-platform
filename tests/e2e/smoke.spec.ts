@@ -30,18 +30,14 @@ test('360px wide: no horizontal scroll on any page', async ({ page }) => {
   }
 });
 
-test('professional and music areas are separate', async ({ page }) => {
+test('career site does not link to the parked Music area', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-area', 'pro');
-  const nav = page.getByRole('navigation', { name: 'Main' });
-  await expect(nav.getByRole('link', { name: 'Professional' })).toBeVisible();
-  await nav.getByRole('link', { name: /Music/ }).click();
-  await expect(page).toHaveURL(/\/music\/?$/);
+  await expect(page.locator('a[href^="/music"]')).toHaveCount(0);
+  await page.goto('/music/');
   await expect(page.locator('html')).toHaveAttribute('data-area', 'music');
-  const musicNav = page.getByRole('navigation', { name: 'Main' });
-  await expect(musicNav.getByRole('link', { name: 'Songs' })).toBeVisible();
-  await expect(musicNav.getByRole('link', { name: 'Projects' })).toHaveCount(0);
-  await musicNav.getByRole('link', { name: /Professional site/ }).click();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /Professional site/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-area', 'pro');
 });
 
@@ -50,6 +46,7 @@ test('homepage shows four capability areas, each with evidence links', async ({ 
   const caps = page.locator('[data-capability]');
   await expect(caps).toHaveCount(4);
   for (let i = 0; i < 4; i++) expect(await caps.nth(i).locator('a').count()).toBeGreaterThan(0);
+  await expect(caps.first()).toContainText('Generative AI');
 });
 
 test('theme toggle switches and persists', async ({ page }) => {
@@ -65,8 +62,9 @@ test('theme toggle switches and persists', async ({ page }) => {
 test('project filter narrows the list', async ({ page }) => {
   await page.goto('/projects/');
   const all = await page.locator('[data-project]:visible').count();
-  await page.getByRole('button', { name: 'Music tech' }).click();
-  await expect(page.getByRole('button', { name: 'Music tech' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Networking' }).click();
+  await expect(page.getByRole('button', { name: 'Networking' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Music tech' })).toHaveCount(0);
   const music = await page.locator('[data-project]:visible').count();
   expect(music).toBeGreaterThan(0);
   expect(music).toBeLessThan(all);
@@ -125,7 +123,10 @@ test.describe('without JavaScript', () => {
 
 test('machine-readable files are generated and consistent', async ({ request }) => {
   const txt = await (await request.get('/resume.txt')).text();
-  for (const s of ['Amir Tajmehr', 'EDUCATION', 'MSc Computer Science, University of New Brunswick', 'SKILLS', 'EXPERIENCE']) expect(txt).toContain(s);
+  for (const s of ['Amir Tajmehr', 'EDUCATION', 'MSc Computer Science, University of New Brunswick', 'Network Engineer', 'SKILLS', 'EXPERIENCE', 'CURRENT LEARNING']) expect(txt).toContain(s);
+  expect(txt).not.toContain('[to confirm]');
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  expect(sitemap).not.toContain('/music');
   const skills = await (await request.get('/skills.json')).json();
   expect(skills.areas).toHaveLength(4);
   const projects = await (await request.get('/projects.json')).json();

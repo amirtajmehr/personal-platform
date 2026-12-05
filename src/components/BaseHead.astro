@@ -7,9 +7,10 @@ interface Props {
   description?: string;
   image?: string;
   jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
-const { title: pageTitle, description: pageDescription, image, jsonLd = [] } = Astro.props;
+const { title: pageTitle, description: pageDescription, image, jsonLd = [], noindex = false } = Astro.props;
 
 const fullTitle = pageTitle.includes(SITE.name) ? pageTitle : `${pageTitle} · ${SITE.name}`;
 const description = pageDescription || SITE.description;
@@ -23,6 +24,7 @@ const structured = [personJsonLd(Astro.site), ...jsonLd];
 <meta name="generator" content={Astro.generator} />
 <meta name="author" content={SITE.name} />
 <link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />

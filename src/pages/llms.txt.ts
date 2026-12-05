@@ -6,7 +6,7 @@ import { getCapabilities, getProjects } from '@/lib/content';
 export const GET: APIRoute = async ({ site }) => {
   const u = (p: string) => new URL(p, site).toString();
   const caps = await getCapabilities();
-  const projects = (await getProjects()).filter((p) => p.data.hasCaseStudy && !p.data.placeholder);
+  const projects = (await getProjects()).filter((p) => !p.data.placeholder);
   const body = [
     `# ${SITE.name}`,
     '',
@@ -15,10 +15,10 @@ export const GET: APIRoute = async ({ site }) => {
     SITE.summary,
     '',
     '## Capabilities (with evidence)',
-    ...caps.map((c) => `- ${c.data.name}: ${c.data.skills.join(', ')}. Evidence: ${c.data.evidence.filter((e) => !e.placeholder).map((e) => u(e.href)).join(', ') || 'to be added'}`),
+    ...caps.map((c) => `- ${c.data.name}: ${c.data.skills.join(', ')}. Evidence: ${c.data.evidence.map((e) => `${e.type}: ${e.label}`).join('; ')}`),
     '',
     '## Projects',
-    ...projects.map((p) => `- [${p.data.title}](${u(`/projects/${p.id}/`)}): ${p.data.summary}`),
+    ...projects.map((p) => `- [${p.data.title}](${u(p.data.hasCaseStudy ? `/projects/${p.id}/` : `/projects/#${p.id}`)}) (${p.data.status}): ${p.data.summary}`),
     '',
     '## Key pages',
     `- [Résumé](${u('/resume/')}) · [TXT](${u('/resume.txt')}) · [PDF](${u('/resume.pdf')})`,

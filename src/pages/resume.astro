@@ -10,7 +10,7 @@ const r = await loadResume(Astro.site);
   <div class="mb-7 flex flex-col gap-3" data-no-print>
     <span class="lbl">Professional</span>
     <h1 class="text-4xl font-bold sm:text-5xl">Résumé</h1>
-    <p class="text-ink-soft m-0 max-w-2xl text-lg">Plain, semantic and ATS-friendly. Every download is generated from the same source as this page.</p>
+    <p class="text-ink-soft m-0 max-w-2xl text-lg">A general résumé, plain and ATS-friendly. Role-specific versions (network engineering, IT support, software) are available on request.</p>
     <div class="flex flex-wrap gap-2.5">
       <a class="btn btn-primary" href="/resume.pdf" download>Download PDF</a>
       <a class="btn" href="/resume.docx" download>DOCX</a>
@@ -22,7 +22,6 @@ const r = await loadResume(Astro.site);
     <header>
       <h2 class="text-3xl font-bold">{r.name}</h2>
       <p class="text-ink-soft mt-1.5"><Marked text={r.headline} /></p>
-      <p class="text-ink-soft mt-1 text-sm"><Marked text={r.location} /></p>
       <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         {
           r.contacts.map((c) => (
@@ -66,6 +65,10 @@ const r = await loadResume(Astro.site);
     <section aria-labelledby="r-certs">
       <h3 id="r-certs" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Certifications</h3>
       <ul class="list-disc pl-5">{r.certifications.map((c) => <li><Marked text={c} /></li>)}</ul>
+    </section>
+    <section aria-labelledby="r-learn">
+      <h3 id="r-learn" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Current learning</h3>
+      <p class="m-0">{r.learning.join(' · ')}</p>
     </section>
     <section aria-labelledby="r-proj">
       <h3 id="r-proj" class="border-line mt-8 mb-2.5 border-b pb-1.5 text-lg font-semibold">Selected projects</h3>

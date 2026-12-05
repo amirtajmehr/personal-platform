@@ -1,11 +1,11 @@
 ---
-title: This platform
-summary: A static, expandable personal platform with content collections, light and dark themes, Persian RTL song pages and a machine-readable profile.
-categories: [Full-stack, Open source, Security]
+title: Personal platform
+summary: This site. Requirements engineering, UX research, software architecture, testing, security and AI-assisted development for an expandable personal platform.
+categories: [Full-stack, Generative AI, Security]
 status: Building
 stack: [Astro, TypeScript, Tailwind CSS, Playwright, axe-core]
-proves: Front-end architecture, testing, accessibility, secure defaults, AI-assisted engineering
-order: 1
+proves: Full-stack architecture, testing, secure defaults, AI-assisted development
+order: 5
 featured: true
 updated: 2026-12-05
 ---
@@ -16,9 +16,9 @@ One home for professional evidence, projects, knowledge and music that recruiter
 
 ## How it works
 
-- **Static Astro site.** Every page is pre-rendered HTML. The only browser JavaScript is the theme toggle, the project filter and the song transposer.
+- **Static Astro site.** Every page is pre-rendered HTML. The only browser JavaScript is the theme toggle and the project filter.
 - **One content source.** Profile, capabilities, experience and projects live in typed content collections. The résumé page, `resume.txt`, the PDF and DOCX downloads, JSON-LD, `projects.json`, `skills.json` and `llms.txt` are all generated from it at build time, so they never disagree.
-- **Two areas.** The professional site and the Music area share one codebase but have separate navigation and colour modes.
+- **Expandable.** Projects, engineering knowledge, music and future public apps can be added as new content collections without a redesign.
 - **Secure defaults.** A hashed Content Security Policy, security headers, an audited dependency tree and no secrets in the repository.
 
 ## Evidence

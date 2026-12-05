@@ -5,7 +5,6 @@ export const PAGES = [
   '/resume/',
   '/projects/',
   '/projects/personal-platform/',
-  '/projects/chord-renderer/',
   '/knowledge/',
   '/knowledge/how-this-site-is-built/',
   '/music/',

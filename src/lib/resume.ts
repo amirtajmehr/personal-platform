@@ -5,7 +5,6 @@ import { SITE } from '@/site.config';
 export interface ResumeModel {
   name: string;
   headline: string;
-  location: string;
   contacts: { label: string; value: string }[];
   summary: string;
   education: string[];
@@ -13,6 +12,7 @@ export interface ResumeModel {
   experience: { title: string; dates: string; bullets: string[]; placeholder: boolean }[];
   targetRoles: string;
   certifications: string[];
+  learning: string[];
   projects: string[];
 }
 
@@ -21,7 +21,7 @@ const mark = (text: string, placeholder: boolean) => (placeholder ? `${text} [to
 export interface ResumeInput {
   capabilities: { name: string; skills: string[] }[];
   experience: { role: string; organisation: string; dates: string; achievements: string[]; placeholder: boolean }[];
-  certifications: { name: string; issuer: string; year: string; verifyUrl: string | null; placeholder: boolean }[];
+  certifications: { name: string; issuer: string; year: string | null; verifyUrl: string | null; placeholder: boolean }[];
   projects: { title: string; summary: string; placeholder: boolean }[];
   siteUrl: string;
 }
@@ -32,10 +32,9 @@ export function buildResume(input: ResumeInput): ResumeModel {
   return {
     name: SITE.name,
     headline: mark(SITE.headline.text, !SITE.headline.confirmed),
-    location: mark(SITE.location.text, !SITE.location.confirmed),
     contacts,
     summary: SITE.summary,
-    education: [`${SITE.degree}, ${SITE.university}`],
+    education: SITE.education.map((e) => `${e.degree}, ${e.school}, ${e.country} (${e.dates})`),
     skills: input.capabilities.map((c) => ({ area: c.name, items: c.skills })),
     experience: input.experience.map((e) => ({
       title: mark(`${e.role}, ${e.organisation}`, e.placeholder),
@@ -43,10 +42,11 @@ export function buildResume(input: ResumeInput): ResumeModel {
       bullets: e.achievements,
       placeholder: e.placeholder,
     })),
-    targetRoles: mark(SITE.targetRoles.items.join(' · '), !SITE.targetRoles.confirmed),
+    targetRoles: SITE.targetRoles.join(' · '),
     certifications: input.certifications.map((c) =>
-      mark(`${c.name}, ${c.issuer}, ${c.year}${c.verifyUrl ? ` (verify: ${c.verifyUrl})` : ''}`, c.placeholder),
+      mark(`${c.name}, ${c.issuer}${c.year ? `, ${c.year}` : ''}${c.verifyUrl ? ` (verify: ${c.verifyUrl})` : ''}`, c.placeholder),
     ),
+    learning: [...SITE.learning],
     projects: input.projects.map((p) => mark(`${p.title}: ${p.summary}`, p.placeholder)),
   };
 }
@@ -57,7 +57,6 @@ export function resumeToText(r: ResumeModel): string {
   return [
     r.name,
     r.headline,
-    r.location,
     ...r.contacts.map((c) => `${c.label}: ${c.value}`),
     ...section('Summary', [r.summary]),
     ...section('Education', r.education),
@@ -68,6 +67,7 @@ export function resumeToText(r: ResumeModel): string {
     ),
     ...section('Target roles', [r.targetRoles]),
     ...section('Certifications', r.certifications),
+    ...section('Current learning', [r.learning.join(' · ')]),
     ...section('Selected projects', r.projects.map((p) => `- ${p}`)),
     '',
   ].join('\n');

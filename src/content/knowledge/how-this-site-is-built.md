@@ -21,9 +21,9 @@ From that one source the build generates:
 
 Because everything comes from the same files, the résumé can never disagree with the homepage.
 
-## Two areas, one codebase
+## Built to grow
 
-The professional site and the Music area share components but not identity. Music has its own navigation, its own accent colour and its own entry point, so a recruiter sees a professional site and a guitar player sees a play-along space.
+V1 is career-focused, but the architecture is not. Engineering knowledge, music and future public applications slot in as new content collections and areas, without redesigning what is already here.
 
 ## Quality gates
 

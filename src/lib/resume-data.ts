@@ -12,8 +12,8 @@ export async function loadResume(site: URL | undefined) {
   return buildResume({
     capabilities: caps.map((c) => c.data),
     experience: exp.map((e) => e.data),
-    certifications: certs.map((c) => c.data),
-    projects: projects.filter((p) => p.data.hasCaseStudy).map((p) => p.data),
+    certifications: certs.map((c) => ({ ...c.data, placeholder: false })),
+    projects: projects.filter((p) => !p.data.placeholder && p.data.status !== 'Status to confirm').map((p) => p.data),
     siteUrl: site?.toString() ?? '',
   });
 }

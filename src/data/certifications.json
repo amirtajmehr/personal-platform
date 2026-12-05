@@ -1,10 +1,9 @@
 [
   {
-    "id": "cert-1",
-    "name": "Certification name",
-    "issuer": "Issuer",
-    "year": "Year",
-    "verifyUrl": null,
-    "placeholder": true
+    "id": "ccna",
+    "name": "Cisco Certified Network Associate (CCNA)",
+    "issuer": "Cisco",
+    "year": null,
+    "verifyUrl": null
   }
 ]

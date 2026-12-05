@@ -22,7 +22,6 @@ export async function resumeToPdf(r: ResumeModel): Promise<Uint8Array> {
 
   doc.font('Helvetica-Bold').fontSize(20).text(r.name);
   doc.font('Helvetica').fontSize(11).text(r.headline);
-  p(r.location);
   p(r.contacts.map((c) => `${c.label}: ${c.value}`).join('  |  '));
   h('Summary');
   p(r.summary);
@@ -39,6 +38,8 @@ export async function resumeToPdf(r: ResumeModel): Promise<Uint8Array> {
   p(r.targetRoles);
   h('Certifications');
   r.certifications.forEach(p);
+  h('Current learning');
+  p(r.learning.join(' · '));
   h('Selected projects');
   r.projects.forEach((x) => p(`- ${x}`));
   doc.end();
@@ -58,7 +59,6 @@ export async function resumeToDocx(r: ResumeModel): Promise<Uint8Array> {
         children: [
           new Paragraph({ text: r.name, heading: HeadingLevel.TITLE }),
           para(r.headline),
-          para(r.location),
           para(r.contacts.map((c) => `${c.label}: ${c.value}`).join(' | ')),
           head('Summary'),
           para(r.summary),
@@ -75,6 +75,8 @@ export async function resumeToDocx(r: ResumeModel): Promise<Uint8Array> {
           para(r.targetRoles),
           head('Certifications'),
           ...r.certifications.map(para),
+          head('Current learning'),
+          para(r.learning.join(' · ')),
           head('Selected projects'),
           ...r.projects.map(bullet),
         ],

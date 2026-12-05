@@ -1,13 +1,14 @@
 ---
 title: Job Tracker
-summary: A job-search assistant built with Streamlit and SQLite. A sanitized case study and a safe demo on fake data are planned after V1.
-categories: [AI engineering, Full-stack, Data]
-status: Coming later
-stack: [Python, Streamlit, SQLite]
-proves: Product thinking, data modelling, testing
-order: 6
+summary: AI-powered job search manager with job discovery, matching, a Skills Bank, evidence-based résumé generation, application tracking and automated tests.
+categories: [Generative AI, Full-stack]
+status: Active development
+stack: [Python, Streamlit, SQLite, OpenAI API]
+proves: Applied AI, data modelling, testing
+order: 3
+featured: true
 hasCaseStudy: false
 updated: 2026-12-05
 ---
 
-Reserved slot. The case study is out of V1 scope and will be designed later.
+A public case study and demo will follow after security and personal-data sanitization.

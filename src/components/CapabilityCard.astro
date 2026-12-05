@@ -6,7 +6,7 @@ interface Props {
   cap: CollectionEntry<'capabilities'>;
 }
 const { cap } = Astro.props;
-const { name, skills, skillsConfirmed, evidence } = cap.data;
+const { name, skills, evidence } = cap.data;
 const typeLabel = { experience: 'Experience', project: 'Project', learning: 'Learning' } as const;
 const counts = (['experience', 'project', 'learning'] as const).map((t) => ({
   t,
@@ -26,19 +26,19 @@ const counts = (['experience', 'project', 'learning'] as const).map((t) => ({
       ))
     }
   </dl>
-  <div class="flex flex-wrap gap-1.5">
-    {skills.map((s) => <span class="chip">{s}</span>)}
-    {!skillsConfirmed && <Placeholder label="Keywords to confirm" />}
+  <div>
+    <p class="text-ink-soft m-0 mb-1.5 text-[11px]">Skills (self-reported)</p>
+    <ul class="flex flex-wrap gap-1.5">{skills.map((s) => <li class="chip">{s}</li>)}</ul>
   </div>
   <ul class="mt-auto flex flex-col gap-1.5 text-sm">
     {
       evidence.map((e) => (
         <li class="flex flex-wrap items-baseline gap-x-2">
           <span class="text-ink-soft w-20 shrink-0 font-mono text-[11px] uppercase">{typeLabel[e.type]}</span>
-          <a href={e.href} class="hover:underline">
+          <a href={e.href} class="flex-1">
             {e.label}
           </a>
-          {e.placeholder && <Placeholder label="Sample" />}
+          {e.placeholder && <Placeholder />}
         </li>
       ))
     }

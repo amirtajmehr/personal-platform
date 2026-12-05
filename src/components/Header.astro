@@ -1,6 +1,6 @@
 ---
 import ThemeToggle from '@/components/ThemeToggle.astro';
-import { SITE, NAV_LINKS, MUSIC_NAV_LINKS } from '@/site.config';
+import { SITE, NAV_LINKS, MUSIC_NAV_LINKS, FEATURES } from '@/site.config';
 
 interface Props {
   area: 'pro' | 'music';
@@ -45,13 +45,13 @@ const isActive = (href: string) => !href.includes('#') && (path === href || path
           </a>
         ))
       }
-      <span class="bg-line mx-1 hidden h-5 w-px sm:inline-block" aria-hidden="true"></span>
+      {(area === 'music' || FEATURES.music) && <span class="bg-line mx-1 hidden h-5 w-px sm:inline-block" aria-hidden="true"></span>}
       {
         area === 'music' ? (
           <a href="/" data-area-switch class="border-line text-ink-soft hover:text-ink flex min-h-11 items-center rounded-lg border px-3 text-sm no-underline">
             ← Professional site
           </a>
-        ) : (
+        ) : FEATURES.music && (
           <a href="/music" data-area-switch class="text-warm flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium no-underline hover:underline">
             <span aria-hidden="true">♪</span> Music
           </a>

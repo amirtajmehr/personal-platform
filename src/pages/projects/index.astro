@@ -5,14 +5,15 @@ import { PROJECT_CATEGORIES } from '@/site.config';
 import { getProjects } from '@/lib/content';
 
 const projects = await getProjects();
-const filters = ['All', ...PROJECT_CATEGORIES];
+// Only categories that have projects: no empty filters to make areas look equally strong.
+const filters = ['All', ...PROJECT_CATEGORIES.filter((c) => projects.some((p) => p.data.categories.includes(c)))];
 ---
 
-<BaseLayout title="Projects" description="Networking, security, AI engineering, full-stack, data, open-source and music-tech projects, each with the skills it proves.">
+<BaseLayout title="Projects" description="Networking, security, applied AI and software projects, each with what it shows.">
   <div class="mb-8 flex flex-col gap-3">
     <span class="lbl">Projects</span>
     <h1 class="text-4xl font-bold sm:text-5xl">Things I've built and run</h1>
-    <p class="text-ink-soft m-0 max-w-2xl text-lg">Each project lists the skills it proves. One Markdown file per project, so the catalogue grows without redesign.</p>
+    <p class="text-ink-soft m-0 max-w-2xl text-lg">Professional work, labs and personal projects. Each one says what it shows.</p>
   </div>
 
   <div class="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category" data-filters hidden>

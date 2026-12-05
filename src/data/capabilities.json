@@ -1,50 +1,141 @@
 [
   {
-    "id": "networking",
-    "order": 1,
-    "name": "Networking & infrastructure",
-    "skills": ["Networking", "IT support", "Infrastructure", "Troubleshooting"],
-    "skillsConfirmed": false,
-    "evidence": [
-      { "type": "experience", "label": "IT support, networking and infrastructure roles", "href": "/professional#experience", "placeholder": true },
-      { "type": "project", "label": "Network labs", "href": "/projects/network-labs", "placeholder": true },
-      { "type": "learning", "label": "Lab write-ups in Knowledge", "href": "/knowledge", "placeholder": true }
-    ]
-  },
-  {
-    "id": "security",
-    "order": 2,
-    "name": "Security",
-    "skills": ["Hardening", "Access control", "Secure defaults", "Dependency hygiene"],
-    "skillsConfirmed": false,
-    "evidence": [
-      { "type": "project", "label": "This platform: CSP, audited dependencies, no secrets", "href": "/projects/personal-platform" },
-      { "type": "project", "label": "Security lab", "href": "/projects/security-lab", "placeholder": true },
-      { "type": "learning", "label": "Security notes in Knowledge", "href": "/knowledge", "placeholder": true }
-    ]
-  },
-  {
     "id": "ai",
-    "order": 3,
-    "name": "AI engineering",
-    "skills": ["LLM applications", "Evaluation", "AI-assisted engineering", "Python"],
-    "skillsConfirmed": false,
+    "order": 1,
+    "name": "Generative AI engineering",
+    "skills": [
+      "Python",
+      "OpenAI API",
+      "LLM applications",
+      "Prompt design"
+    ],
     "evidence": [
-      { "type": "project", "label": "This platform: built with an AI builder + independent AI reviewer", "href": "/about" },
-      { "type": "project", "label": "LLM experiments", "href": "/projects/llm-experiments", "placeholder": true },
-      { "type": "learning", "label": "Growing Gen AI / ML focus", "href": "/knowledge/how-this-site-is-built" }
+      {
+        "type": "project",
+        "label": "Job Tracker: AI job-search manager (active development)",
+        "href": "/projects#job-tracker"
+      },
+      {
+        "type": "project",
+        "label": "AI Résumé Tailor (prototype)",
+        "href": "/projects#ai-resume-tailor"
+      },
+      {
+        "type": "project",
+        "label": "This site: built with an AI builder and an independent AI reviewer",
+        "href": "/about"
+      },
+      {
+        "type": "learning",
+        "label": "AI Engineer Core Track; Machine Learning A–Z",
+        "href": "/professional#learning"
+      }
     ]
   },
   {
     "id": "fullstack",
-    "order": 4,
-    "name": "Full-stack & data",
-    "skills": ["Software development", "Databases", "TypeScript", "Testing"],
-    "skillsConfirmed": false,
+    "order": 2,
+    "name": "Full-stack development",
+    "skills": [
+      "Python",
+      "Streamlit",
+      "SQLite",
+      "TypeScript & Astro",
+      "Testing"
+    ],
     "evidence": [
-      { "type": "experience", "label": "Software development and databases", "href": "/professional#experience", "placeholder": true },
-      { "type": "project", "label": "This platform (Astro, TypeScript, CI)", "href": "/projects/personal-platform" },
-      { "type": "project", "label": "Persian chord renderer", "href": "/projects/chord-renderer" }
+      {
+        "type": "project",
+        "label": "This site: Astro, TypeScript, CI, accessibility tests",
+        "href": "/projects/personal-platform"
+      },
+      {
+        "type": "project",
+        "label": "Job Tracker: Streamlit + SQLite application",
+        "href": "/projects#job-tracker"
+      },
+      {
+        "type": "project",
+        "label": "E-Train fitness planning platform",
+        "href": "/projects#e-train"
+      },
+      {
+        "type": "project",
+        "label": "FPL Companion (prototype)",
+        "href": "/projects#fpl-companion"
+      },
+      {
+        "type": "learning",
+        "label": "Modern full-stack development; Azure",
+        "href": "/professional#learning"
+      }
+    ]
+  },
+  {
+    "id": "networking",
+    "order": 3,
+    "name": "Network engineering & security",
+    "skills": [
+      "Cisco routing & switching",
+      "VLANs & trunking",
+      "Segmentation & firewalls",
+      "Network troubleshooting"
+    ],
+    "evidence": [
+      {
+        "type": "experience",
+        "label": "Network Engineer and Network Specialist, ParsOnline (ISP)",
+        "href": "/professional#experience"
+      },
+      {
+        "type": "experience",
+        "label": "Teaching Assistant, Network Modelling, UNB",
+        "href": "/professional#experience"
+      },
+      {
+        "type": "project",
+        "label": "Shora Center network (~50 Cisco devices)",
+        "href": "/projects#shora-center"
+      },
+      {
+        "type": "project",
+        "label": "Royal Complex lab: VLANs, segmentation, inter-VLAN routing",
+        "href": "/projects#royal-complex-lab"
+      },
+      {
+        "type": "learning",
+        "label": "Fortinet FortiGate",
+        "href": "/professional#learning"
+      }
+    ]
+  },
+  {
+    "id": "itsupport",
+    "order": 4,
+    "name": "IT support & systems",
+    "skills": [
+      "Windows Server",
+      "Active Directory",
+      "NTFS permissions",
+      "User support & troubleshooting"
+    ],
+    "evidence": [
+      {
+        "type": "experience",
+        "label": "IT support experience (details to add from résumé)",
+        "href": "/professional#experience",
+        "placeholder": true
+      },
+      {
+        "type": "learning",
+        "label": "Active Directory and NTFS access-control exercises",
+        "href": "/professional#learning"
+      },
+      {
+        "type": "learning",
+        "label": "Microsoft Azure",
+        "href": "/professional#learning"
+      }
     ]
   }
 ]
