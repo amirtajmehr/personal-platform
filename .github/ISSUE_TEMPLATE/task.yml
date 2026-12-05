@@ -1,0 +1,46 @@
+name: Task
+description: One small piece of work for one AI tool (or Amir). Ticket ID = PW-<issue number>.
+title: "PW-?: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Who does it
+      options:
+        - Claude (build, opens a PR)
+        - Cursor (small local edit, ≤ ~50 lines, ≤ 3 files)
+        - Codex (build, only if Claude is busy on other files)
+        - Amir
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One sentence. The outcome, not the steps.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Testable statements. Facts about Amir must come from the repo or be given here.
+      value: |
+        - [ ] 
+        - [ ] `pnpm verify` passes
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context files
+      description: Paths the tool must read first (AGENTS.md is always read).
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / open questions
