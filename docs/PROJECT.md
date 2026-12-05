@@ -32,7 +32,7 @@ V1 is built and passes all local gates: type check, 14 unit tests, build, 39 Pla
 
 - [ ] Confirm the email can be public; GitHub URL
 - [ ] IT support experience details (which roles; shown as "To confirm" today)
-- [ ] ParsOnline Data Specialist role (Jan–Nov 2022): confirm responsibilities and the date overlap (not shown yet)
+- [ ] One more ParsOnline role to confirm (not shown yet)
 - [ ] Microsoft server credential: exact title (not shown yet); CCNA date and verification link
 - [ ] Shora Center architecture, responsibilities, results; E-Train stack and status; FPL status
 - [ ] Repo URLs and screenshots for projects

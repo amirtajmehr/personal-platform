@@ -68,5 +68,5 @@ Read **[AGENTS.md](AGENTS.md)**: roles (Claude Code builds, Codex reviews, Curso
 
 ## Licence
 
-Code: MIT (see [LICENSE](LICENSE)); started from [astro-starter-portfolio](https://github.com/BracoZS/astro-starter-portfolio) by BracoZS (MIT).
+Code: MIT (see [LICENSE](LICENSE)). Content about Amir (text in `src/content/`, `src/data/`, `src/site.config.ts`, images) is © Amir Tajmehr, all rights reserved. Started from [astro-starter-portfolio](https://github.com/BracoZS/astro-starter-portfolio) by BracoZS (MIT).
 Content (text, photos, recordings, arrangements in `src/content`, `src/data`, `public`): © Amir Tajmehr, all rights reserved. Poems by Hafez are public domain.

@@ -24,7 +24,7 @@ GitHub Free does **not** allow branch protection or rulesets on private repos (c
 
 | Option | Cost | Effect |
 |---|---|---|
-| A. Make the repo public | Free | Protection works, and the code itself becomes proof of skill for recruiters. Check no private data is in the repo first. |
+| A. Make the repo public | Free | Protection works, and the code itself becomes proof of skill for recruiters. History checked 5 Dec 2026: no secrets, phone, private email, CV files or Job Tracker data. |
 | B. GitHub Pro | about $4/month | Protection works and the repo stays private. |
 | C. Stay as is | Free | No hard lock. AI tools already never push to `main` (AGENTS.md rule 10), so it relies on that rule. |
 
