@@ -1,0 +1,141 @@
+[
+  {
+    "id": "ai",
+    "order": 1,
+    "name": "Generative AI engineering",
+    "skills": [
+      "Python",
+      "OpenAI API",
+      "LLM applications",
+      "Prompt design"
+    ],
+    "evidence": [
+      {
+        "type": "project",
+        "label": "Job Tracker: AI job-search manager (active development)",
+        "href": "/projects#job-tracker"
+      },
+      {
+        "type": "project",
+        "label": "AI Résumé Tailor (prototype)",
+        "href": "/projects#ai-resume-tailor"
+      },
+      {
+        "type": "project",
+        "label": "This site: built with an AI builder and an independent AI reviewer",
+        "href": "/about"
+      },
+      {
+        "type": "learning",
+        "label": "AI Engineer Core Track; Machine Learning A–Z",
+        "href": "/professional#learning"
+      }
+    ]
+  },
+  {
+    "id": "fullstack",
+    "order": 2,
+    "name": "Full-stack development",
+    "skills": [
+      "Python",
+      "Streamlit",
+      "SQLite",
+      "TypeScript & Astro",
+      "Testing"
+    ],
+    "evidence": [
+      {
+        "type": "project",
+        "label": "This site: Astro, TypeScript, CI, accessibility tests",
+        "href": "/projects/personal-platform"
+      },
+      {
+        "type": "project",
+        "label": "Job Tracker: Streamlit + SQLite application",
+        "href": "/projects#job-tracker"
+      },
+      {
+        "type": "project",
+        "label": "E-Train fitness planning platform",
+        "href": "/projects#e-train"
+      },
+      {
+        "type": "project",
+        "label": "FPL Companion (prototype)",
+        "href": "/projects#fpl-companion"
+      },
+      {
+        "type": "learning",
+        "label": "Modern full-stack development; Azure",
+        "href": "/professional#learning"
+      }
+    ]
+  },
+  {
+    "id": "networking",
+    "order": 3,
+    "name": "Network engineering & security",
+    "skills": [
+      "Cisco routing & switching",
+      "VLANs & trunking",
+      "Segmentation & firewalls",
+      "Network troubleshooting"
+    ],
+    "evidence": [
+      {
+        "type": "experience",
+        "label": "Network Engineer and Network Specialist, ParsOnline (ISP)",
+        "href": "/professional#experience"
+      },
+      {
+        "type": "experience",
+        "label": "Teaching Assistant, Network Modelling, UNB",
+        "href": "/professional#experience"
+      },
+      {
+        "type": "project",
+        "label": "Shora Center network (~50 Cisco devices)",
+        "href": "/projects#shora-center"
+      },
+      {
+        "type": "project",
+        "label": "Royal Complex lab: VLANs, segmentation, inter-VLAN routing",
+        "href": "/projects#royal-complex-lab"
+      },
+      {
+        "type": "learning",
+        "label": "Fortinet FortiGate",
+        "href": "/professional#learning"
+      }
+    ]
+  },
+  {
+    "id": "itsupport",
+    "order": 4,
+    "name": "IT support & systems",
+    "skills": [
+      "Windows Server",
+      "Active Directory",
+      "NTFS permissions",
+      "User support & troubleshooting"
+    ],
+    "evidence": [
+      {
+        "type": "experience",
+        "label": "IT support experience (details to add from résumé)",
+        "href": "/professional#experience",
+        "placeholder": true
+      },
+      {
+        "type": "learning",
+        "label": "Active Directory and NTFS access-control exercises",
+        "href": "/professional#learning"
+      },
+      {
+        "type": "learning",
+        "label": "Microsoft Azure",
+        "href": "/professional#learning"
+      }
+    ]
+  }
+]

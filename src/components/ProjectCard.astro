@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Placeholder from '@/components/Placeholder.astro';
+import { visibleStatus } from '@/site.config';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, summary, categories, status, stack, proves, placeholder, hasCaseStudy, repo } = project.data;
+const dot: Record<string, string> = {
+  'Professional project': 'bg-signal',
+  Completed: 'bg-signal',
+  'Status to confirm': 'bg-ink-soft',
+};
+---
+
+<article class="card scroll-mt-24" id={project.id} data-project={project.id} data-categories={categories.join('|')}>
+  <span class="lbl">{categories.join(' · ')}</span>
+  <h3 class="text-xl font-semibold">
+    {title}
+    {placeholder && <Placeholder label="Sample" class="ml-1" />}
+  </h3>
+  <p class="text-ink-soft m-0">{summary}</p>
+  {
+    visibleStatus(status) && (
+      <span class="flex items-center gap-2 text-sm">
+        <span class:list={['inline-block h-2 w-2 rounded-full', dot[status] ?? 'bg-warm']} aria-hidden="true"></span>
+        {status}
+      </span>
+    )
+  }
+  {
+    stack.length > 0 && (
+      <ul class="flex flex-wrap gap-1.5" aria-label="Stack">
+        {stack.map((s) => (
+          <li class="chip">{s}</li>
+        ))}
+      </ul>
+    )
+  }
+  <p class="m-0 text-sm"><b>Shows:</b> <span class="text-ink-soft">{proves}</span></p>
+  {
+    (hasCaseStudy || repo) && (
+      <p class="m-0 mt-auto flex gap-4 text-sm">
+        {hasCaseStudy && (
+          <a href={`/projects/${project.id}`}>
+            Case study<span class="sr-only">: {title}</span> →
+          </a>
+        )}
+        {repo && (
+          <a href={repo}>
+            Source<span class="sr-only">: {title}</span>
+          </a>
+        )}
+      </p>
+    )
+  }
+</article>

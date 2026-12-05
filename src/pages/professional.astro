@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import { SITE } from '@/site.config';
+import { getCapabilities, getExperience } from '@/lib/content';
+
+const caps = await getCapabilities();
+const experience = await getExperience();
+const certs = await getCollection('certifications');
+const typeLabel = { experience: 'Experience', project: 'Project', learning: 'Learning' } as const;
+---
+
+<BaseLayout title="Professional" description={`Professional profile of ${SITE.name}: experience, education, certifications and skills linked to evidence.`}>
+  <div class="mb-8 flex flex-col gap-3">
+    <span class="lbl">Professional</span>
+    <h1 class="text-4xl font-bold sm:text-5xl">Experience, education and skills</h1>
+    <p class="text-ink-soft m-0 max-w-2xl text-lg">{SITE.summary}</p>
+    <div class="flex flex-wrap gap-2.5">
+      <a class="btn btn-primary" href="/resume">Résumé</a>
+      <a class="btn" href="/resume.pdf" download>PDF</a>
+      <a class="btn" href="/resume.docx" download>DOCX</a>
+      <a class="btn" href="/resume.txt">TXT</a>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+    <section id="experience" class="card lg:col-span-7" aria-labelledby="exp">
+      <h2 id="exp" class="text-xl font-semibold">Experience</h2>
+      <ol class="border-line flex flex-col gap-4 border-l-2 pl-5">
+        {
+          experience.map(({ data: e }) => (
+            <li>
+              <p class="m-0">
+                <b>{e.role}</b>
+                {e.placeholder && <Placeholder class="ml-1" />}
+              </p>
+              <p class="text-ink-soft m-0 text-sm">{e.organisation} · {e.dates}</p>
+              {e.achievements.length > 0 && <ul class="text-ink-soft mt-1 list-disc pl-5 text-sm">{e.achievements.map((a) => <li>{a}</li>)}</ul>}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <div class="flex flex-col gap-4 lg:col-span-5">
+      <section class="card" aria-labelledby="roles">
+        <h2 id="roles" class="text-xl font-semibold">Target roles</h2>
+        <ul class="flex flex-wrap gap-1.5">{SITE.targetRoles.map((r) => <li class="chip">{r}</li>)}</ul>
+      </section>
+
+      <section class="card" aria-labelledby="edu">
+        <h2 id="edu" class="text-xl font-semibold">Education</h2>
+        <ul class="flex flex-col gap-2.5">
+          {SITE.education.map((e) => <li><b>{e.degree}</b><br /><span class="text-ink-soft text-sm">{e.school}, {e.country} · {e.dates}</span></li>)}
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="certs">
+        <h2 id="certs" class="text-xl font-semibold">Certifications</h2>
+        <ul class="flex flex-col gap-2">
+          {
+            certs.map(({ data: c }) => (
+              <li class="row">
+                <span>{c.name}</span>
+                {c.verifyUrl ? <a href={c.verifyUrl}>Verify</a> : <Placeholder label="Verify link to add" />}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="learning" class="card" aria-labelledby="learn">
+        <h2 id="learn" class="text-xl font-semibold">Current learning</h2>
+        <ul class="flex flex-wrap gap-1.5">{SITE.learning.map((l) => <li class="chip">{l}</li>)}</ul>
+      </section>
+    </div>
+
+    <section class="card lg:col-span-12" aria-labelledby="skills">
+      <h2 id="skills" class="text-xl font-semibold">Skills and where they come from</h2>
+      <p class="text-ink-soft m-0 text-sm">Skills are self-reported. Each links to professional experience, a project, or current learning.</p>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {
+          caps.map(({ data: c }) => (
+            <div class="bg-surface-2 rounded-xl p-4">
+              <h3 class="font-semibold">
+                {c.name}
+              </h3>
+              <p class="text-ink-soft m-0 mt-1 text-sm">{c.skills.join(', ')}</p>
+              <ul class="mt-2 flex flex-col gap-1 text-sm">
+                {c.evidence.map((e) => (
+                  <li>
+                    <span class="text-ink-soft font-mono text-[11px] uppercase">{typeLabel[e.type]}</span> <a href={e.href}>{e.label}</a>
+                    {e.placeholder && <Placeholder class="ml-1" />}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>

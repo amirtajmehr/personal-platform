@@ -1,0 +1,33 @@
+---
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import BaseHead from '@/components/BaseHead.astro';
+import { SITE, FEATURES } from '@/site.config';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  /** 'music' switches nav, accent colour and footer to the separate Music area. */
+  area?: 'pro' | 'music';
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description = SITE.description, image, area = 'pro', jsonLd } = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.locale} data-area={area}>
+  <head>
+    <BaseHead title={title} description={description} image={image} jsonLd={jsonLd} noindex={area === 'music' && !FEATURES.music} />
+  </head>
+  <body>
+    <a href="#main" class="bg-signal text-on-signal sr-only rounded-lg px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50">Skip to content</a>
+    <Header area={area} />
+    <main id="main" class="wrap pt-8 pb-20">
+      <slot />
+    </main>
+    <Footer area={area} />
+  </body>
+</html>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import { getKnowledge, readingMinutes } from '@/lib/content';
+
+const items = await getKnowledge();
+---
+
+<BaseLayout title="Knowledge" description="Engineering Academy: hands-on labs, short articles and architecture notes.">
+  <div class="mb-8 flex flex-col gap-3">
+    <span class="lbl">Knowledge</span>
+    <h1 class="text-4xl font-bold sm:text-5xl">Engineering Academy</h1>
+    <p class="text-ink-soft m-0 max-w-2xl text-lg">Hands-on labs, short articles and architecture notes. Written to teach, and to show how I think.</p>
+  </div>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+    {
+      items.map((k) => (
+        <a class="card" href={`/knowledge/${k.id}`}>
+          <span class="lbl">{k.data.kind} · {k.data.tags.join(', ')}</span>
+          <h2 class="text-xl font-semibold">{k.data.title}</h2>
+          <p class="text-ink-soft m-0 text-sm">{k.data.summary}</p>
+          <span class="text-ink-soft mt-auto text-sm">
+            {readingMinutes(k.body)} min read {!k.data.reviewed && <Placeholder label="Draft for review" class="ml-1" />}
+          </span>
+        </a>
+      ))
+    }
+    <div class="card border-dashed">
+      <span class="lbl">Coming next</span>
+      <p class="text-ink-soft m-0 text-sm">Networking and security labs. <Placeholder label="Amir to write" /></p>
+    </div>
+  </div>
+</BaseLayout>
