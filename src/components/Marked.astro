@@ -1,0 +1,12 @@
+---
+// Renders résumé-model text, turning a trailing "[to confirm]" into a visible badge.
+import Placeholder from '@/components/Placeholder.astro';
+interface Props {
+  text: string;
+}
+const TAG = ' [to confirm]';
+const { text } = Astro.props;
+const flagged = text.endsWith(TAG);
+---
+
+{flagged ? text.slice(0, -TAG.length) : text}{flagged && <Placeholder class="ml-1.5" />}

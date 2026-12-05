@@ -1,0 +1,140 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CapabilityCard from '@/components/CapabilityCard.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import { SITE } from '@/site.config';
+import { getCollection } from 'astro:content';
+import { getCapabilities, getProjects, getKnowledge, getExperience } from '@/lib/content';
+
+const caps = await getCapabilities();
+const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 4);
+const latest = (await getKnowledge())[0];
+// Latest role in industry (the experience list is ordered newest first; skip teaching roles for the headline fact).
+const latestJob = (await getExperience()).find((e) => !/assistant/i.test(e.data.role));
+const certs = await getCollection('certifications');
+---
+
+<BaseLayout title={`${SITE.name} · ${SITE.degree}`}>
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+    <!-- Hero -->
+    <section
+      class="card hero-glow justify-between gap-6 p-7 sm:p-10 lg:col-span-8"
+      aria-labelledby="hero-name"
+    >
+      <p class="lbl flex items-center gap-2">
+        <span class="bg-signal inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
+        {SITE.degree} · {SITE.university}
+      </p>
+      <div>
+        <h1 id="hero-name" class="text-5xl leading-none font-bold sm:text-6xl">{SITE.name}</h1>
+        <p class="text-signal mt-4 font-mono text-sm font-medium" data-headline>
+          {SITE.headline.text}
+        </p>
+        <p class="text-ink-soft mt-4 max-w-2xl text-lg">{SITE.summary}</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a class="btn btn-primary" href="/resume">View résumé</a>
+        <a class="btn" href="/resume.pdf" download>Download PDF</a>
+        <a class="btn" href="#capabilities">See my work</a>
+      </div>
+      <SocialLinks class="text-sm" />
+    </section>
+
+    <!-- Portrait when a photo exists; otherwise a photo-free "at a glance" card -->
+    {
+      SITE.photo ? (
+        <div class="card overflow-hidden p-0 lg:col-span-4">
+          <img src={SITE.photo} alt={`Portrait of ${SITE.name}`} class="h-full min-h-56 w-full object-cover" />
+        </div>
+      ) : (
+        <section class="card lg:col-span-4" aria-labelledby="glance-h">
+          <h2 id="glance-h" class="lbl">At a glance</h2>
+          <dl class="flex flex-col gap-3 text-sm">
+            <div><dt class="text-ink-soft">Experience</dt><dd class="m-0 font-medium">{latestJob ? `${latestJob.data.role}, ${latestJob.data.organisation.split(',')[0]}` : ''}</dd></div>
+            <div><dt class="text-ink-soft">Education</dt><dd class="m-0 font-medium">{SITE.education.map((e) => `${e.degree} (${e.school})`).join(' · ')}</dd></div>
+            <div><dt class="text-ink-soft">Certification</dt><dd class="m-0 font-medium">{certs.map((c) => c.data.name).join(', ')}</dd></div>
+          </dl>
+        </section>
+      )
+    }
+
+    <!-- Capabilities -->
+    <section id="capabilities" class="card lg:col-span-12" aria-labelledby="cap-h">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="cap-h" class="text-2xl font-semibold sm:text-3xl">Four sides of my work</h2>
+        <p class="text-ink-soft m-0 text-sm">Each side links to proof: jobs under Experience, things I built under Projects, and current courses under Learning. Skills are self-reported.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {caps.map((cap) => <CapabilityCard cap={cap} />)}
+      </div>
+    </section>
+
+    <!-- Featured projects -->
+    <section class="card lg:col-span-7" aria-labelledby="proj-h">
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 id="proj-h" class="lbl">Featured projects</h2>
+        <a href="/projects" class="text-sm">All projects →</a>
+      </div>
+      <ul class="flex flex-col gap-2">
+        {
+          featured.map((p) => (
+            <li>
+              <a class="row no-underline hover:underline" href={p.data.hasCaseStudy ? `/projects/${p.id}` : '/projects'}>
+                <span>
+                  <b>{p.data.title}</b> <span class="text-ink-soft">· {p.data.categories[0]}</span>
+                  {p.data.placeholder && <Placeholder label="Sample" class="ml-1" />}
+                </span>
+                <span class="text-ink-soft shrink-0">{p.data.status}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Target roles -->
+    <section class="card lg:col-span-5" aria-labelledby="roles-h">
+      <h2 id="roles-h" class="lbl">Target roles</h2>
+      <ul class="flex flex-wrap gap-1.5">{SITE.targetRoles.map((r) => <li class="chip">{r}</li>)}</ul>
+    </section>
+
+    <!-- Section cards -->
+    <a class="card lg:col-span-4" href="/professional">
+      <span class="lbl">Professional</span>
+      <h2 class="text-xl font-semibold">Experience &amp; education</h2>
+      <span class="text-ink-soft text-sm">Network engineering at an ISP, teaching and research roles, two master's degrees.</span>
+      <span class="text-signal mt-auto text-sm">Professional profile →</span>
+    </a>
+    <a class="card lg:col-span-4" href="/knowledge">
+      <span class="lbl">Knowledge</span>
+      <h2 class="text-xl font-semibold">Engineering Academy</h2>
+      <span class="text-ink-soft text-sm">Latest: {latest?.data.title}</span>
+      <span class="text-signal mt-auto text-sm">Read →</span>
+    </a>
+    <section class="card lg:col-span-4" aria-labelledby="machine-h">
+      <h2 id="machine-h" class="lbl">For recruiters &amp; AI assistants</h2>
+      <p class="text-ink-soft m-0 text-sm">The same facts in formats people, ATS tools and AI agents can read.</p>
+      <a class="row" href="/resume">Résumé · <span class="text-ink-soft">HTML, PDF, DOCX, TXT</span></a>
+      <a class="row" href="/skills.json">skills.json · projects.json</a>
+      <a class="row" href="/llms.txt">llms.txt</a>
+    </section>
+
+    <!-- How it's built -->
+    <a class="card lg:col-span-7" href="/about">
+      <span class="lbl">How this site is built</span>
+      <h2 class="text-xl font-semibold">AI-assisted, human-approved</h2>
+      <div class="row"><b>Builder</b><span class="text-ink-soft">Claude Code</span></div>
+      <div class="row"><b>Independent reviewer</b><span class="text-ink-soft">Codex</span></div>
+      <div class="row"><b>Gates</b><span class="text-ink-soft text-right">types, tests, Playwright, axe, links</span></div>
+    </a>
+
+    <!-- Contact -->
+    <section id="contact" class="card tint lg:col-span-5" aria-labelledby="contact-h">
+      <span class="lbl">Contact</span>
+      <h2 id="contact-h" class="text-xl font-semibold">Hiring or collaborating?</h2>
+      <SocialLinks class="text-sm" />
+    </section>
+  </div>
+
+</BaseLayout>

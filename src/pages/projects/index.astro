@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { PROJECT_CATEGORIES } from '@/site.config';
+import { getProjects } from '@/lib/content';
+
+const projects = await getProjects();
+// Only categories that have projects: no empty filters to make areas look equally strong.
+const filters = ['All', ...PROJECT_CATEGORIES.filter((c) => projects.some((p) => p.data.categories.includes(c)))];
+---
+
+<BaseLayout title="Projects" description="Networking, security, applied AI and software projects, each with what it shows.">
+  <div class="mb-8 flex flex-col gap-3">
+    <span class="lbl">Projects</span>
+    <h1 class="text-4xl font-bold sm:text-5xl">Things I've built and run</h1>
+    <p class="text-ink-soft m-0 max-w-2xl text-lg">Professional work, labs and personal projects. Each one says what it shows.</p>
+  </div>
+
+  <div class="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter projects by category" data-filters hidden>
+    {
+      filters.map((f) => (
+        <button
+          type="button"
+          data-filter={f}
+          aria-pressed={f === 'All' ? 'true' : 'false'}
+          class="border-line text-ink-soft aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:border-ink min-h-11 rounded-full border px-4 text-sm font-medium"
+        >
+          {f}
+        </button>
+      ))
+    }
+  </div>
+  <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" data-project-list>
+    {projects.map((p) => <ProjectCard project={p} />)}
+  </div>
+</BaseLayout>
+
+<script>
+  const group = document.querySelector<HTMLElement>('[data-filters]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+  if (group) {
+    group.hidden = false;
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+      if (!btn) return;
+      const f = btn.dataset.filter!;
+      group.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      for (const c of cards) {
+        const match = f === 'All' || (c.dataset.categories ?? '').split('|').includes(f);
+        c.hidden = !match;
+        if (match) shown++;
+      }
+      if (status) status.textContent = `${shown} project${shown === 1 ? '' : 's'} shown`;
+    });
+  }
+</script>

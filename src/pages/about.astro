@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const steps = [
+  ['1 · Spec', 'A ticket with goal, context files, acceptance criteria and out-of-scope. AGENTS.md is the shared memory for every AI tool.'],
+  ['2 · Build', 'One primary builder per task (Claude Code). Parallel agents only for genuinely independent tasks, on separate branches.'],
+  ['3 · Gates', 'Type check, unit tests, build, Playwright smoke tests, axe accessibility, link check, dependency audit.'],
+  ['4 · Review', 'An independent reviewer (Codex) checks every pull request against its ticket. I approve and merge.'],
+  ['5 · Ship', 'Merge to main. A preview per pull request; production on a CDN.'],
+];
+const roles = [
+  ['Claude Code', 'Main builder', 'Implements tickets end to end on a branch, with tests, and opens a pull request.'],
+  ['Codex', 'Independent reviewer', 'Reviews each pull request against its ticket. Never reviews its own code.'],
+  ['Cursor', 'Editor', 'Small, local edits: copy, styles, one-file fixes.'],
+  ['ChatGPT', 'Product advisor', 'Second opinion on scope, positioning and content. Does not write to the repo.'],
+  ['Amir', 'Owner', 'Sets requirements, approves designs, merges.'],
+];
+---
+
+<BaseLayout title="How this site is built" description="The AI-assisted, human-approved workflow, quality gates and stack behind this site.">
+  <div class="mb-8 flex flex-col gap-3">
+    <span class="lbl">Colophon</span>
+    <h1 class="text-4xl font-bold sm:text-5xl">How this site is built</h1>
+    <p class="text-ink-soft m-0 max-w-2xl text-lg">AI agents do much of the typing. Requirements, tests, an independent review and my approval keep it reliable.</p>
+  </div>
+
+  <ol class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+    {steps.map(([t, d]) => <li class="bg-surface-2 rounded-xl p-4 text-sm"><b class="font-display mb-1 block text-base">{t}</b>{d}</li>)}
+  </ol>
+
+  <section class="card mt-6" aria-labelledby="roles-h">
+    <h2 id="roles-h" class="text-xl font-semibold">Who does what</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[30rem] text-left text-sm">
+        <thead class="text-ink-soft border-line border-b"><tr><th scope="col" class="py-2 pr-4 font-medium">Tool</th><th scope="col" class="py-2 pr-4 font-medium">Role</th><th scope="col" class="py-2 font-medium">Duty</th></tr></thead>
+        <tbody>{roles.map(([a, b, c]) => <tr class="border-line border-b"><td class="py-2.5 pr-4 font-medium">{a}</td><td class="py-2.5 pr-4">{b}</td><td class="text-ink-soft py-2.5">{c}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+    <section class="card" aria-labelledby="stack-h">
+      <h2 id="stack-h" class="lbl">Stack</h2>
+      <ul class="flex flex-wrap gap-1.5">{['Astro', 'TypeScript', 'Tailwind CSS', 'Markdown', 'ChordPro', 'Vitest', 'Playwright', 'axe-core', 'GitHub Actions', 'Cloudflare Pages'].map((s) => <li class="chip">{s}</li>)}</ul>
+      <p class="text-ink-soft m-0 text-sm">Started from the MIT-licensed Astro Portfolio Starter by BracoZS.</p>
+    </section>
+    <section class="card" aria-labelledby="budget-h">
+      <h2 id="budget-h" class="lbl">Budget and privacy</h2>
+      <p class="m-0 text-sm">Static hosting, no server, no database, no paid AI calls at runtime, no tracking cookies. Fonts are self-hosted.</p>
+    </section>
+    <section class="card md:col-span-2" aria-labelledby="log-h">
+      <h2 id="log-h" class="lbl">Changelog</h2>
+      <ul class="m-0 list-disc pl-5 text-sm">
+        <li><time datetime="2026-12-05">5 Dec 2026</time>: V1 preview. Homepage, Professional, résumé (HTML, PDF, DOCX, TXT), Projects, Knowledge, JSON-LD, llms.txt.</li>
+        <li><time datetime="2026-12-05">5 Dec 2026</time>: Career content from Amir: four equal sides (generative AI, full-stack, network engineering, IT support), real experience, education and projects. Music area parked for a later subdomain.</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

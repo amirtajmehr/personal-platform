@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import { getSongs } from '@/lib/content';
+
+const songs = await getSongs();
+const languages: Record<string, string> = { fa: 'Persian', tr: 'Turkish', en: 'English' };
+---
+
+<BaseLayout
+  area="music"
+  title="Music"
+  description="Guitar, Persian and Turkish songs with chords you can transpose, and original recordings."
+>
+  <section
+    class="card hero-glow mb-6 gap-4 p-7 sm:p-10"
+  >
+    <span class="lbl">Music · play along</span>
+    <h1 class="text-4xl font-bold sm:text-5xl">Guitar, songs and play-along tools</h1>
+    <p class="text-ink-soft m-0 max-w-2xl text-lg">
+      Persian and Turkish pop, original recordings, and chord sheets you can transpose. A space for music, separate from my professional site.
+    </p>
+    <p class="fa font-fa m-0 text-2xl" lang="fa" dir="rtl">موسیقی، آکورد و گیتار</p>
+  </section>
+
+  <section id="songs" aria-labelledby="songs-h" class="mb-8">
+    <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+      <h2 id="songs-h" class="text-2xl font-semibold">Song library</h2>
+      <span class="text-ink-soft text-sm">{songs.length} song{songs.length === 1 ? '' : 's'} · filters by language, key and tempo arrive as the library grows</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[32rem] text-left text-sm">
+        <thead class="text-ink-soft border-line border-b">
+          <tr><th scope="col" class="py-2 pr-4 font-medium">Song</th><th scope="col" class="py-2 pr-4 font-medium">Language</th><th scope="col" class="py-2 pr-4 font-medium">Key</th><th scope="col" class="py-2 pr-4 font-medium">Tempo</th><th scope="col" class="py-2 font-medium">Rights</th></tr>
+        </thead>
+        <tbody>
+          {
+            songs.map((s) => (
+              <tr class="border-line border-b">
+                <td class="py-3 pr-4">
+                  <a href={`/music/${s.id}`} class="font-fa text-lg font-semibold" lang={s.data.language} dir="rtl">{s.data.title}</a>
+                  <div class="text-ink-soft text-xs">{s.data.artist}</div>
+                </td>
+                <td class="py-3 pr-4">{languages[s.data.language]}</td>
+                <td class="py-3 pr-4 font-mono">{s.data.key}</td>
+                <td class="py-3 pr-4">{s.data.tempo} BPM · {s.data.time}</td>
+                <td class="py-3">{s.data.rights.replace('-', ' ')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <section id="recordings" class="card md:col-span-2" aria-labelledby="rec-h">
+      <h2 id="rec-h" class="lbl">Recordings</h2>
+      <div
+        class="hatch text-ink-soft flex h-24 items-center justify-center rounded-xl text-sm"
+      >
+        Audio player · original recording
+      </div>
+      <p class="m-0 text-sm"><Placeholder label="Amir to add MP3s of his playing" /></p>
+    </section>
+    <section class="card" aria-labelledby="about-h">
+      <h2 id="about-h" class="lbl">About my playing</h2>
+      <p class="m-0 text-sm">Around 18 years of guitar, with an interest in music production. <Placeholder /></p>
+    </section>
+    <section class="card"><h2 class="lbl">Persian</h2><p class="m-0 text-sm">Chord sheets in right-to-left layout with left-to-right chords.</p></section>
+    <section class="card"><h2 class="lbl">Turkish</h2><p class="m-0 text-sm">Arrangements and tabs with the same tools. <Placeholder label="Coming" /></p></section>
+    <section class="card"><h2 class="lbl">Coming in V1.1</h2><p class="m-0 text-sm">Metronome, chord diagrams, tabs and text size.</p></section>
+  </div>
+
+  <p class="text-ink-soft mt-8 text-sm">Only original, licensed or public-domain material is published. Every song carries a rights value.</p>
+</BaseLayout>
