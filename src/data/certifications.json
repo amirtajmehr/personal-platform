@@ -1,0 +1,10 @@
+[
+  {
+    "id": "cert-1",
+    "name": "Certification name",
+    "issuer": "Issuer",
+    "year": "Year",
+    "verifyUrl": null,
+    "placeholder": true
+  }
+]

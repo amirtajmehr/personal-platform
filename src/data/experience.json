@@ -1,0 +1,24 @@
+[
+  {
+    "id": "role-1",
+    "order": 1,
+    "role": "Role title",
+    "organisation": "Organisation",
+    "dates": "Dates",
+    "achievements": [
+      "Two or three results with numbers, from Amir's CV."
+    ],
+    "placeholder": true
+  },
+  {
+    "id": "role-2",
+    "order": 2,
+    "role": "IT support / networking role",
+    "organisation": "Organisation",
+    "dates": "Dates",
+    "achievements": [
+      "IT support, networking and infrastructure work (details from Amir's CV)."
+    ],
+    "placeholder": true
+  }
+]
