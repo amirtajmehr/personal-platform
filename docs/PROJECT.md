@@ -50,4 +50,5 @@ V1 is built and passes all local gates: type check, 14 unit tests, build, 39 Pla
 
 ## Changelog
 
+- 2026-12-06: Homepage redesign (PW-R1 to R5), approved by Amir: one CS identity with Intro 1, At a glance card, three skill paths, selected work; About became Start here; light by default with dark toggle; Source Serif 4 + Source Sans 3.
 - 2026-12-05: V1 preview. Imported astro-starter-portfolio (MIT) at d8013a6, fixed 48 audit findings, built all V1 pages, tests, CI, docs.
