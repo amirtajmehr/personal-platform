@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // TODO(Amir): replace with the real domain once it is bought (see docs/PROJECT.md).
 // It powers the sitemap, canonical URLs, RSS and JSON-LD.
-const SITE_URL = process.env.SITE_URL ?? 'https://amirtajmehr.pages.dev';
+const SITE_URL = process.env.SITE_URL ?? 'https://personal-platform.pages.dev';
 
 export default defineConfig({
   site: SITE_URL,
