@@ -8,7 +8,7 @@ import { LinkChecker } from 'linkinator';
 const PORT = 4322;
 const base = `http://localhost:${PORT}/`;
 const offline = process.env.LINKS_OFFLINE === '1';
-const prodHost = new URL(process.env.SITE_URL ?? 'https://amirtajmehr.pages.dev').host.replaceAll('.', '\\.');
+const prodHost = new URL(process.env.SITE_URL ?? 'https://personal-platform.pages.dev').host.replaceAll('.', '\\.');
 
 const server = spawn('pnpm', ['astro', 'preview', '--port', String(PORT), '--ignore-lock'], { stdio: 'ignore', detached: true });
 const stop = () => { try { process.kill(-server.pid); } catch { /* already gone */ } };

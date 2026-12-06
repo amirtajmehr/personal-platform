@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # TODO(Amir): update when the real domain is connected.
-Sitemap: https://amirtajmehr.pages.dev/sitemap-index.xml
+Sitemap: https://personal-platform.pages.dev/sitemap-index.xml

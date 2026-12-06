@@ -18,7 +18,7 @@ V1 is built and passes all local gates: type check, 14 unit tests, build, 39 Pla
 | D6 | Own 40-line transposer instead of tonal | Tiny, tested, no client dependency | `src/lib/transpose.ts` |
 | D7 | ChordSheetJS (GPL-2.0) at build time only | Parsing quality; never shipped to browsers | ADR 0003 |
 | D8 | Résumé PDF via pdfkit, DOCX via docx (both MIT), generated as static endpoints | Text-based files from one source | `src/lib/resume-files.ts` |
-| D9 | Placeholder production URL `https://amirtajmehr.pages.dev` | Domain undecided | `SITE_URL` env / `astro.config.mjs`, `public/robots.txt` |
+| D9 | Production URL `https://personal-platform.pages.dev` (Cloudflare Pages project, live 6 Dec 2026) | Custom domain undecided | `SITE_URL` env / `astro.config.mjs`, `public/robots.txt` |
 | D10 | Starter's third-party AI skill lock file (`skills-lock.json`) removed | Not needed; unreviewed external skill | — |
 
 ## Content update (5 Dec 2026, from Amir's PW-00 answers)
