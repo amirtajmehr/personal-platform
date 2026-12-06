@@ -29,10 +29,27 @@ export const SITE = {
     confirmed: true,
   },
   areas: ['Generative AI engineering', 'Full-stack development', 'Network engineering', 'IT support'],
+  // Intro 1, chosen by Amir on 6 Dec 2026 for the homepage redesign (PW-R1).
   summary:
-    'Computer science professional working across generative AI, full-stack development, network engineering and IT support. ISP network engineering experience, an MSc in Computer Science (University of New Brunswick) and a Master’s in Information Systems (Hacettepe University). I build AI and web applications, including this site.',
+    'Computer Science professional with an MSc from the University of New Brunswick and ISP network engineering experience. I work on network infrastructure and security, and build practical software and AI tools.',
+  /** Third-person bio for the "Start here" page: recruiters can copy it. Same facts as the summary. */
+  bio: 'Amir Tajmehr is a Computer Science professional with an MSc from the University of New Brunswick and ISP network engineering experience, working on network infrastructure and security and building practical software and AI tools.',
   description:
-    'Amir Tajmehr: MSc Computer Science (UNB). Generative AI, full-stack development, network engineering and IT support, each linked to projects and experience.',
+    'Amir Tajmehr: Computer Science professional, MSc (UNB), with ISP network engineering experience. Network infrastructure, security, software and AI tools.',
+  /** "What I'm working on now" on the Start here page. Confirmed facts only. */
+  now: 'Building this website and writing up my projects. Looking for network, security, systems and AI roles.',
+  /** "At a glance" card on the homepage (approved 6 Dec 2026). No company names on the homepage. */
+  glance: {
+    seeking: 'Network, security, systems and AI roles',
+    education: 'MSc Computer Science, UNB',
+    background: ['Network Engineer', 'Network Specialist', 'Software Development'],
+  },
+  /** Three skill paths shown on the homepage, under one identity. Skills are self-reported. */
+  skillPaths: [
+    { title: 'Networks & infrastructure', skills: 'Routing, switching, Cisco, ISP operations' },
+    { title: 'Security & systems', skills: 'Hardening, segmentation, monitoring' },
+    { title: 'AI & software', skills: 'LLM apps, Python, web, CI/CD' },
+  ],
   /** null = photo-free layout. Set to an image path in /public to show a portrait. */
   photo: null as string | null,
   targetRoles: [
@@ -89,7 +106,7 @@ export const NAV_LINKS = [
   { label: 'Professional', href: '/professional' },
   { label: 'Projects', href: '/projects' },
   { label: 'Knowledge', href: '/knowledge' },
-  { label: 'About', href: '/about' },
+  { label: 'Start here', href: '/start-here' },
 ] as const;
 
 export const MUSIC_NAV_LINKS = [

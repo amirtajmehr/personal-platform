@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { PAGES } from './pages';
-import { FEATURES } from '../../src/site.config';
+import { FEATURES, SITE } from '../../src/site.config';
 
 for (const path of PAGES) {
   test(`smoke ${path}`, async ({ page }) => {
@@ -50,12 +50,35 @@ test('career site does not link to the parked Music area', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-area', 'pro');
 });
 
-test('homepage shows four capability areas, each with evidence links', async ({ page }) => {
+test('homepage: one identity, glance card, three skill paths, selected work', async ({ page }) => {
   await page.goto('/');
-  const caps = page.locator('[data-capability]');
-  await expect(caps).toHaveCount(4);
-  for (let i = 0; i < 4; i++) expect(await caps.nth(i).locator('a').count()).toBeGreaterThan(0);
-  await expect(caps.first()).toContainText('Generative AI');
+  await expect(page.locator('h1')).toHaveText(SITE.name);
+  await expect(page.locator('[data-intro]')).toHaveText(SITE.summary);
+  const glance = page.locator('[data-glance]');
+  for (const t of ['Seeking', 'Education', 'Background', 'Certified', 'CCNA']) await expect(glance).toContainText(t);
+  await expect(page.locator('[data-skill-path]')).toHaveCount(3);
+  await expect(page.locator('[data-selected-work] li')).toHaveCount(3);
+  // Approved design: no company names on the homepage, and no proof lines or capability grid.
+  await expect(page.locator('main')).not.toContainText('ParsOnline');
+  await expect(page.locator('[data-capability]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Download résumé' })).toHaveAttribute('href', '/resume.pdf');
+});
+
+test('Start here replaces About: four parts, no tool roles, old link redirects', async ({ page }) => {
+  await page.goto('/start-here/');
+  await expect(page.locator('main h2')).toHaveCount(4);
+  await expect(page.locator('[data-bio]')).toHaveText(SITE.bio);
+  await expect(page.locator('[data-story] > li').first()).toBeVisible();
+  for (const t of ['Codex', 'Cursor', 'Who does what']) await expect(page.locator('main')).not.toContainText(t);
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Start here' })).toBeVisible();
+  await page.goto('/about/');
+  await page.waitForURL(/\/start-here\/?$/);
+});
+
+test('light by default, even when the system prefers dark', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
 });
 
 test('theme toggle switches and persists', async ({ page }) => {

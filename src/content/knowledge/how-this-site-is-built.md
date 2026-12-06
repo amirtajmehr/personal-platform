@@ -39,4 +39,4 @@ Every change runs:
 
 ## AI-assisted, human-approved
 
-One AI agent builds each task and a different one reviews it. The full workflow, with the duty of each tool, is in [How this site is built](/about).
+One AI agent builds each task and a different one reviews it. I set the requirements, approve each change and merge it.

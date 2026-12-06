@@ -13,6 +13,8 @@ export default defineConfig({
   // The parked Music area (src/site.config.ts → FEATURES.music) stays out of the sitemap.
   integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/music') })],
   prefetch: true,
+  // The About page became "Start here" (PW-R4). Old links keep working; public/_redirects sends a 301 on Cloudflare.
+  redirects: { '/about': '/start-here' },
 
   // Astro hashes every inline script and style it emits and writes a CSP <meta>.
   // Extra headers (HSTS, frame-ancestors, ...) live in public/_headers.

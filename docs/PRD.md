@@ -23,13 +23,13 @@ One expandable home for Amir Tajmehr (MSc Computer Science, University of New Br
 
 | Page | Purpose | Content |
 |---|---|---|
-| `/` | Who Amir is in 10 seconds | Bento grid: name, MSc, headline, photo, capabilities grid, featured projects, target roles, Now, section cards, recruiter/AI card, how-it's-built card, contact; one quiet link to Music |
+| `/` | Who Amir is in 10 seconds | One CS identity (redesign approved 6 Dec 2026): name, intro, "At a glance" card (seeking, education, background, certification, profiles), three skill paths, selected work. Light by default, dark toggle |
 | `/professional` | A recruiter's questions | Summary, target roles and preferences, experience timeline, education, certifications with verify links, skills linked to evidence, résumé downloads |
 | `/resume`, `.pdf`, `.docx`, `.txt` | Clean résumé for people and ATS | Semantic HTML + text-based PDF, DOCX and TXT from the same source |
 | `/projects`, `/projects/[slug]` | Real work | Filterable cards (AI engineering, Full-stack, Networking, Security, Data, Open source, Music tech); one template: problem, how it works, evidence, lessons |
 | `/knowledge`, `/knowledge/[slug]` | Learning content | Articles, labs, architecture notes |
 | `/music`, `/music/[song]` | Entertainment area | Song library, recordings, guitar intro; song page with Persian RTL lyrics, LTR chords, transpose |
-| `/about` | Colophon | AI-assisted workflow, gates, stack, changelog |
+| `/start-here` (was `/about`) | Short professional intro | Who I am, now, career story, copyable bio; `/about` redirects |
 | `404`, `/rss.xml`, `/llms.txt`, `/projects.json`, `/skills.json`, sitemap | Recovery, feeds, machine-readable identity | Generated from the content source |
 
 **Out of V1:** backend, database, auth, CMS, comments, newsletter; music tools beyond transpose; Job Tracker case study and demo (a project slot is reserved); non-English UI; analytics beyond one privacy-friendly option; any AI feature or paid API on the site.
@@ -51,7 +51,7 @@ One expandable home for Amir Tajmehr (MSc Computer Science, University of New Br
 | No broken internal links | ✅ automated (external checked in CI) |
 | Persian RTL lyrics with chords LTR above the right words | ✅ automated (geometry test) |
 | Theme follows OS, manual toggle persists | ✅ automated |
-| Homepage shows four capability areas, each with evidence links, split experience / project / learning | ✅ automated |
+| Homepage shows one identity, glance card, three skill paths and selected work, with no company names | ✅ automated |
 | GitHub, LinkedIn, email visible on every page | ✅ automated (LinkedIn/email are placeholders) |
 | Every song has a rights value | ✅ build fails otherwise |
 | Résumé files, JSON-LD, projects.json, skills.json, llms.txt generated at build from one source | ✅ |
