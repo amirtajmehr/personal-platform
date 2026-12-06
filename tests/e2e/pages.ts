@@ -9,5 +9,5 @@ export const PAGES = [
   '/knowledge/how-this-site-is-built/',
   '/music/',
   '/music/bia-ta-gol-barafshanim/',
-  '/about/',
+  '/start-here/',
 ];

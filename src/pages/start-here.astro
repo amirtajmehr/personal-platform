@@ -1,0 +1,74 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/site.config';
+import { getExperience } from '@/lib/content';
+
+// Replaces the old About page (PW-R4): four short parts, all from the content sources.
+const experience = await getExperience();
+const story = [
+  ...experience.map(({ data: e }) => ({ title: e.role, where: e.organisation, dates: e.dates })),
+  ...SITE.education.map((e) => ({ title: e.degree, where: `${e.school}, ${e.country}`, dates: e.dates })),
+].sort((a, b) => endYear(b.dates) - endYear(a.dates));
+
+function endYear(dates: string): number {
+  const years = dates.match(/\d{4}/g);
+  return years ? Number(years[years.length - 1]) : 0;
+}
+---
+
+<BaseLayout title="Start here" description={`Start here: who ${SITE.name} is, current work, career story and a short bio.`}>
+  <header class="mb-10 max-w-3xl">
+    <h1 class="hero-name">Start here</h1>
+    <p class="text-ink-soft mt-3 mb-0">Four short parts. The full detail is in the <a href="/resume">résumé</a>.</p>
+  </header>
+
+  <ol class="flex max-w-3xl flex-col gap-10">
+    <li>
+      <h2 id="who-h" class="section-title">1. Who I am</h2>
+      <p class="mt-3 mb-0">{SITE.summary}</p>
+    </li>
+
+    <li>
+      <h2 id="now-h" class="section-title">2. What I'm working on now</h2>
+      <p class="mt-3 mb-0">{SITE.now}</p>
+    </li>
+
+    <li>
+      <h2 id="story-h" class="section-title">3. Career story</h2>
+      <ol class="border-line mt-4 flex flex-col gap-4 border-l-2 pl-5" data-story>
+        {
+          story.map((s) => (
+            <li>
+              <p class="m-0 font-semibold">{s.title}</p>
+              <p class="text-ink-soft m-0 text-[0.9375rem]">
+                {s.where} · <span class="whitespace-nowrap">{s.dates}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </li>
+
+    <li>
+      <h2 id="bio-h" class="section-title">4. Short bio</h2>
+      <p class="text-ink-soft mt-2 mb-3 text-[0.9375rem]">For recruiters, event pages and introductions. Free to copy.</p>
+      <blockquote class="card m-0" data-bio>{SITE.bio}</blockquote>
+      <button type="button" class="btn mt-3" data-copy-bio>Copy bio</button>
+      <span class="text-ink-soft ml-2 text-sm" data-copy-status aria-live="polite"></span>
+    </li>
+  </ol>
+</BaseLayout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-bio]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  button?.addEventListener('click', async () => {
+    const text = document.querySelector('[data-bio]')?.textContent?.trim() ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+      if (status) status.textContent = 'Copied.';
+    } catch {
+      if (status) status.textContent = 'Copy blocked: select the text instead.';
+    }
+  });
+</script>

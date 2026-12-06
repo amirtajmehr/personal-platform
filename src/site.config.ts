@@ -36,6 +36,8 @@ export const SITE = {
   bio: 'Amir Tajmehr is a Computer Science professional with an MSc from the University of New Brunswick and ISP network engineering experience, working on network infrastructure and security and building practical software and AI tools.',
   description:
     'Amir Tajmehr: Computer Science professional, MSc (UNB), with ISP network engineering experience. Network infrastructure, security, software and AI tools.',
+  /** "What I'm working on now" on the Start here page. Confirmed facts only. */
+  now: 'Building this website and writing up my projects. Looking for network, security, systems and AI roles.',
   /** "At a glance" card on the homepage (approved 6 Dec 2026). No company names on the homepage. */
   glance: {
     seeking: 'Network, security, systems and AI roles',
@@ -104,7 +106,7 @@ export const NAV_LINKS = [
   { label: 'Professional', href: '/professional' },
   { label: 'Projects', href: '/projects' },
   { label: 'Knowledge', href: '/knowledge' },
-  { label: 'About', href: '/about' },
+  { label: 'Start here', href: '/start-here' },
 ] as const;
 
 export const MUSIC_NAV_LINKS = [

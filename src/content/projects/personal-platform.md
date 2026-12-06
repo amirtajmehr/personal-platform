@@ -24,7 +24,7 @@ One home for professional evidence, projects, knowledge and music that recruiter
 ## Evidence
 
 - Build, type check, unit tests, Playwright smoke tests, axe accessibility checks and a link check run on every change.
-- The workflow is documented in [How this site is built](/about).
+- The workflow is documented in [How this site is built](/knowledge/how-this-site-is-built/).
 
 ## Lessons
 
