@@ -51,12 +51,13 @@ const structured = [personJsonLd(Astro.site), ...jsonLd];
 
 <script is:inline>
   // Runs before first paint to avoid a flash of the wrong theme. ThemeToggle keeps it in sync.
+  // Light by default for everyone (PW-R3); dark only after the visitor picks it with the toggle.
   (function () {
     var stored = null;
     try {
       stored = localStorage.getItem('theme');
     } catch (e) {}
-    var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = stored === 'dark';
     document.documentElement.classList.toggle('dark', dark);
   })();
 </script>
