@@ -143,6 +143,33 @@
   .btn-primary {
     @apply bg-signal border-signal text-on-signal font-semibold hover:opacity-90;
   }
+  /* Homepage (PW-R2) */
+  .hero-name {
+    @apply text-ink m-0 text-[2rem] leading-[1.1] font-semibold sm:text-[2.5rem];
+  }
+  .section-title {
+    @apply text-ink m-0 text-2xl leading-[1.1] font-semibold;
+  }
+  .glance-title {
+    @apply text-ink-soft m-0 text-[0.8125rem] font-semibold tracking-[0.02em];
+    font-family: var(--font-body);
+  }
+  .skill-title {
+    @apply text-ink m-0 text-[1.0625rem] leading-snug font-semibold;
+    font-family: var(--font-body);
+  }
+  .glance {
+    @apply m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5 text-[0.9375rem];
+  }
+  .glance dt {
+    @apply text-ink-soft;
+  }
+  .glance dd {
+    @apply text-ink m-0 font-medium;
+  }
+  .pill {
+    @apply border-line bg-surface-2 inline-flex min-h-11 items-center rounded-full border px-3.5 text-sm font-medium no-underline hover:border-signal;
+  }
   .row {
     @apply bg-surface-2 text-ink flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm no-underline;
   }
